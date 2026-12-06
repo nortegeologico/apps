@@ -584,9 +584,9 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
     <div class="stack">
       <div class="kpis">
         <div class="kpi hl"><div class="v" id="ckBad">–</div><div class="l">Varillas con contacto sin proteger en el pozo real</div></div>
-        <div class="kpi"><div class="v" id="ckG">–</div><div class="l">Guías instaladas</div></div>
-        <div class="kpi"><div class="v" id="ckM">–</div><div class="l" id="ckMl">Guías necesarias según el diseño</div></div>
-        <div class="kpi"><div class="v" id="ckY">–</div><div class="l" id="ckYl">Guías necesarias según la referencia</div></div>
+        <div class="kpi"><div class="v" id="ckG">–</div><div class="l">Centralizadores instalados</div></div>
+        <div class="kpi"><div class="v" id="ckM">–</div><div class="l" id="ckMl">Centralizadores necesarios según el diseño</div></div>
+        <div class="kpi"><div class="v" id="ckY">–</div><div class="l" id="ckYl">Centralizadores necesarios según la referencia</div></div>
       </div>
       <p class="warn" id="cWarn" hidden></p>
       <div class="panel prop" id="cResP">
@@ -598,22 +598,31 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
       </div>
       <div class="panel prop">
         <h3><span class="badge">D</span>Pozo, severidad de dog leg y carga lateral por varilla</h3>
-        <p class="idea">A la izquierda, el pozo completo: toque una profundidad para ver ese tramo en detalle. En el tramo se ven el esquema del pozo (casing, tubing, varillas y guías), la severidad de dog leg de cada survey y la carga lateral de cada varilla en el pozo real frente a la capacidad de las guías instaladas. Con «Poner en marcha», la sarta se mueve con la carrera y los golpes por minuto indicados.</p>
+        <p class="idea">A la izquierda, el pozo completo: toque una profundidad para ver ese tramo en detalle. En el tramo se ven el esquema del pozo (casing, tubing, varillas y centralizadores), la severidad de dog leg de cada survey y la carga lateral de cada varilla en el pozo real frente a la capacidad de los centralizadores instalados. Con «Poner en marcha», la sarta se mueve con la carrera y los golpes por minuto indicados.</p>
         <div class="cbar">
           <div class="seg" role="group" aria-label="Largo del tramo"><button data-win="30" aria-pressed="false">30 m</button><button data-win="60" aria-pressed="true">60 m</button><button data-win="120" aria-pressed="false">120 m</button></div>
           <button type="button" class="ej" id="cRun" aria-pressed="false">▶ Poner en marcha</button>
+          <button type="button" class="ej" id="cVidaB" aria-pressed="false">⏱ Vida del pozo</button>
         </div>
         <div class="hscroll"><svg id="chD" viewBox="0 0 760 640" role="img" aria-label="Pozo, severidad de dog leg y carga lateral por varilla" style="cursor:pointer"></svg></div>
         <p class="note mob-only">Deslice el gráfico hacia los costados para ver todas las pistas.</p>
         <div class="legend">
           <span><i style="background:var(--brand);height:3px"></i><span id="lgRef">Referencia (pozo real)</span></span>
           <span><i style="background:var(--now);height:3px"></i><span id="lgDes">Survey de diseño</span></span>
-          <span><i style="background:var(--head)"></i>Guía</span>
+          <span><i style="background:var(--head)"></i>Centralizador</span>
           <span><i style="background:var(--down)"></i>Contacto sin proteger</span>
-          <span><i style="background:var(--gain);height:3px"></i>Capacidad de las guías</span>
+          <span><i style="background:var(--gain);height:3px"></i>Capacidad de los centralizadores</span>
         </div>
       </div>
-      <p class="note">Cálculo: trayectoria por mínima curvatura y carga lateral con el modelo de sarta flexible (soft-string): tensión por cambio de dirección más la componente normal del peso, evaluada en tramos del largo de una varilla. Tensión en carrera ascendente: si se ingresa la carga máxima en la barra pulida (dinamómetro), se parte de ese valor en superficie; si no, se usa la carga estática (peso de la sarta en el fluido más la carga de fluido sobre el pistón, con nivel de fluido en la bomba). No incluye la ecuación de onda ni la fricción. Criterio de referencia: 50 lbf de carga lateral por guía y carga por varilla menor a 200 lbf (Hein y Rowlan, Southwestern Petroleum Short Course, 2019). Una varilla sin guías se considera protegida si su carga no supera la admisible por guía.</p>
+      <p class="note">Cálculo: trayectoria por mínima curvatura y carga lateral con el modelo de sarta flexible (soft-string): tensión por cambio de dirección más la componente normal del peso, evaluada en tramos del largo de una varilla. Tensión en carrera ascendente: si se ingresa la carga máxima en la barra pulida (dinamómetro), se parte de ese valor en superficie; si no, se usa la carga estática (peso de la sarta en el fluido más la carga de fluido sobre el pistón, con nivel de fluido en la bomba). No incluye la ecuación de onda ni la fricción. Criterio de referencia: 50 lbf de carga lateral por centralizador y carga por varilla menor a 200 lbf (Hein y Rowlan, Southwestern Petroleum Short Course, 2019). Una varilla sin centralizadores se considera protegida si su carga no supera la admisible por centralizador.</p>
+      <div class="panel" id="cVida" hidden>
+        <h3><span class="badge">E</span>Vida del pozo: días entre fallas por roce</h3>
+        <p class="idea" id="vIdea"></p>
+        <div><svg id="chV" viewBox="0 0 760 372" style="width:100%;min-width:0;height:auto" role="img" aria-label="Desgaste del tubing por varilla a lo largo del tiempo"></svg></div>
+        <div class="cmp" id="vCmp"></div>
+        <div class="cbar"><button type="button" class="ej" id="vPlay">▶ Repetir</button><button type="button" class="ej" id="vEco">Llevar este resultado al simulador económico</button></div>
+        <p class="note" id="vNote"></p>
+      </div>
     </div>
 
     <aside class="side" aria-label="Parámetros de centralización">
@@ -645,10 +654,10 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
       </div>
       <div class="panel">
         <h2>Centralización</h2>
-        <div class="field"><label for="cF">Carga lateral admisible por guía<small>lbf</small></label><input id="cF" type="number" min="1" step="5" value="50"></div>
-        <div class="field"><label for="cMax">Máximo de guías por varilla</label><input id="cMax" type="number" min="1" max="20" step="1" value="10"></div>
-        <div class="field" style="grid-template-columns:1fr 96px"><label for="cK"><b>Guías a instalar</b><small id="cKs"></small></label><input id="cK" type="number" min="0" step="1" value=""></div>
-        <input id="cKr" type="range" min="0" max="100" step="1" value="0" aria-label="Guías a instalar" style="width:100%;accent-color:var(--brand)">
+        <div class="field"><label for="cF">Carga lateral admisible por centralizador<small>lbf</small></label><input id="cF" type="number" min="1" step="5" value="50"></div>
+        <div class="field"><label for="cMax">Máximo de centralizadores por varilla</label><input id="cMax" type="number" min="1" max="20" step="1" value="10"></div>
+        <div class="field" style="grid-template-columns:1fr 96px"><label for="cK"><b>Centralizadores a instalar</b><small id="cKs"></small></label><input id="cK" type="number" min="0" step="1" value=""></div>
+        <input id="cKr" type="range" min="0" max="100" step="1" value="0" aria-label="Centralizadores a instalar" style="width:100%;accent-color:var(--brand)">
         <div class="field" style="grid-template-columns:80px 1fr;margin-top:6px"><label for="cDist">Ubicación</label><select id="cDist"><option value="d" selected>Según el survey de diseño</option><option value="u">Uniforme en toda la sarta</option></select></div>
         <div class="recs" id="cRecs"></div>
       </div>
@@ -1032,7 +1041,7 @@ function srcOptions(){
   $c("cSrc").value=S.src;
 }
 function srcNote(){
-  const t=S.src==="il"?"Pozo dirigido de 1.800 m con tramos de micro dog leg, generado para ilustrar el método. No corresponde a un pozo real.":S.src==="re"?"Cargue dos o más surveys del mismo pozo.":`Pozo real de la Cuenca Neuquina, anonimizado: survey MWD del perforador y registro continuo del gyro (dato de campo cada 0,2 m, promediado a 1 m) del mismo tramo de guía. Son pozos en perforación, no en bombeo mecánico: se usan como trayectorias reales de ejemplo. El cálculo llega hasta el último dato del MWD.`;
+  const t=S.src==="il"?"Pozo dirigido de 1.800 m con tramos de micro dog leg, generado para ilustrar el método. No corresponde a un pozo real.":S.src==="re"?"Cargue dos o más surveys del mismo pozo.":`Pozo real de la Cuenca Neuquina, anonimizado: survey MWD del perforador y registro continuo del gyro (dato de campo cada 0,2 m, promediado a 1 m) del mismo tramo de centralizador. Son pozos en perforación, no en bombeo mecánico: se usan como trayectorias reales de ejemplo. El cálculo llega hasta el último dato del MWD.`;
   $c("cSrcNote").textContent=t;$c("cReal").hidden=S.src!=="re";
 }
 function taperUI(){
@@ -1075,18 +1084,18 @@ function calc(keepTaper){
   $c("cK").value=K;const kr=$c("cKr");kr.max=Math.max(20,Math.ceil(Math.max(KM,KG,K)*1.6/10)*10);kr.value=K;
   $c("cKs").textContent=`Necesarias según ${desS.n}: ${es(KM)}`;
   $c("ckBad").textContent=es(nb);$c("ckG").textContent=es(K);$c("ckM").textContent=es(KM);$c("ckY").textContent=es(KG);
-  $c("ckMl").textContent="Guías necesarias según "+desS.n+" (diseño)";$c("ckYl").textContent="Guías necesarias según "+ref.n+" (referencia)";
+  $c("ckMl").textContent="Centralizadores necesarios según "+desS.n+" (diseño)";$c("ckYl").textContent="Centralizadores necesarios según "+ref.n+" (referencia)";
   $c("lgRef").textContent=ref.n+" (referencia)";$c("lgDes").textContent=desS.n+" (diseño)";
   const dist=$c("cDist").value==="u"?" (distribución uniforme)":"";
-  $c("cRes").innerHTML=nb?`Con ${es(K)} guías ubicadas según ${desS.n}${dist}, en el pozo real (${ref.n}) quedan <b>${es(nb)} varilla${nb===1?"":"s"} con contacto sin proteger</b>, en ${es(zones)} tramo${zones===1?"":"s"}: tramos donde la carga lateral supera la capacidad de las guías instaladas.`:`Con ${es(K)} guías ubicadas según ${desS.n}${dist}, todas las varillas del pozo real (${ref.n}) quedan protegidas.`;
-  $c("cCmp").innerHTML=`<div class="on"><span>Diseño con ${desS.n}</span><b>${es(KM)} guías</b><small>${es(badM)} varilla${badM===1?"":"s"} sin proteger en el pozo real</small></div><div><span>Diseño con ${ref.n}</span><b>${es(KG)} guías</b><small>${es(badG)} varilla${badG===1?"":"s"} sin proteger en el pozo real</small></div>`+
-    `<p>Carga lateral máxima por varilla: <b>${es(Math.max(...mw))} lbf</b> según ${desS.n} y <b>${es(Math.max(...real))} lbf</b> en el pozo real.${hi?` ${es(hi)} varilla${hi===1?" supera":"s superan"} los 200 lbf por varilla recomendados.`:""}${over?` En ${es(over)} varilla${over===1?"":"s"} la carga requiere más de ${es(mx)} guías.`:""}</p>`;
+  $c("cRes").innerHTML=nb?`Con ${es(K)} centralizadores ubicados según ${desS.n}${dist}, en el pozo real (${ref.n}) quedan <b>${es(nb)} varilla${nb===1?"":"s"} con contacto sin proteger</b>, en ${es(zones)} tramo${zones===1?"":"s"}: tramos donde la carga lateral supera la capacidad de los centralizadores instalados.`:`Con ${es(K)} centralizadores ubicados según ${desS.n}${dist}, todas las varillas del pozo real (${ref.n}) quedan protegidas.`;
+  $c("cCmp").innerHTML=`<div class="on"><span>Diseño con ${desS.n}</span><b>${es(KM)} centralizadores</b><small>${es(badM)} varilla${badM===1?"":"s"} sin proteger en el pozo real</small></div><div><span>Diseño con ${ref.n}</span><b>${es(KG)} centralizadores</b><small>${es(badG)} varilla${badG===1?"":"s"} sin proteger en el pozo real</small></div>`+
+    `<p>Carga lateral máxima por varilla: <b>${es(Math.max(...mw))} lbf</b> según ${desS.n} y <b>${es(Math.max(...real))} lbf</b> en el pozo real.${hi?` ${es(hi)} varilla${hi===1?" supera":"s superan"} los 200 lbf por varilla recomendados.`:""}${over?` En ${es(over)} varilla${over===1?"":"s"} la carga requiere más de ${es(mx)} centralizadores.`:""}</p>`;
   const st=(s,rr)=>{const a=s.sv.filter(x=>x.md<=L),sp=a.length>1?(a[a.length-1].md-a[0].md)/(a.length-1):0,d=rr.rods.map(r=>r.dls),m3=rr.rods.filter(r=>r.dls>3).reduce((x,r)=>x+(r.bot-r.top),0);return `<tr><td>${s.n}</td><td>${es(a.length)}</td><td>${es(sp,sp<10?1:0)} m</td><td>${es(Math.max(...d),1)}</td><td>${es(d.reduce((x,y)=>x+y,0)/d.length,2)}</td><td>${es(m3)} m</td></tr>`};
   $c("cStats").innerHTML=`<div class="hscroll"><table class="stt"><thead><tr><th>Survey (hasta la bomba)</th><th>Estaciones</th><th>Espaciado medio</th><th>DLS máx.</th><th>DLS medio</th><th>Metros con DLS &gt; 3</th></tr></thead><tbody>${st(ref,rg)}${st(desS,rm)}</tbody></table></div><p class="note" style="margin:4px 0 0">DLS en °/30 m, calculado en tramos del largo de una varilla.</p>`;
-  $c("cRecs").innerHTML=`<button type="button" class="rec" data-k="d" aria-pressed="${K===KM}"><span><span class="k">Según ${desS.n}</span>Guías necesarias con el survey de diseño.</span><b>${es(KM)}</b></button><button type="button" class="rec" data-k="r" aria-pressed="${K===KG&&KG!==KM}"><span><span class="k">Según ${ref.n}</span>Guías necesarias en el pozo real, ubicadas según el survey de diseño.</span><b>${es(KG)}</b></button>`;
+  $c("cRecs").innerHTML=`<button type="button" class="rec" data-k="d" aria-pressed="${K===KM}"><span><span class="k">Según ${desS.n}</span>Centralizadores necesarios con el survey de diseño.</span><b>${es(KM)}</b></button><button type="button" class="rec" data-k="r" aria-pressed="${K===KG&&KG!==KM}"><span><span class="k">Según ${ref.n}</span>Centralizadores necesarios en el pozo real, ubicados según el survey de diseño.</span><b>${es(KG)}</b></button>`;
   $c("cRecs").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.K=b.dataset.k==="d"?KM:KG;S.lastAuto=b.dataset.k==="d"?KM:null;calc(true)});
   if(S.wc===null||S.wc>L){let bi=0;real.forEach((v,i)=>{if(v/cap(g[i],F)>real[bi]/cap(g[bi],F))bi=i});S.wc=(rg.rods[bi].top+rg.rods[bi].bot)/2}
-  R={GG,GM,rg,rm,g,bad,F,L,Lr,real,mw,ref,desS};draw();
+  R={GG,GM,rg,rm,g,bad,F,L,Lr,real,mw,ref,desS};draw();if(!$c("cVida").hidden){cancelAnimationFrame(vraf);VD=vidaCalc();if(VD&&VD.lifeB!==null)vidaPlay();else vidaPlay();}
   if(typeof onCenResult==="function"){const own=S.src==="re";onCenResult({pozo:own?"Surveys propios":S.src==="il"?"Ilustrativo":S.src,ref:own?"Archivo propio":ref.n,des:own&&typeof S.des==="number"?"Archivo propio":desS.n,km:KM,kg:KG,nb,prof:L})}
 }
 
@@ -1160,17 +1169,66 @@ function hov(e){
   if(p.x<v.ax||p.y<v.T0||p.y>v.B){$c("hovD").innerHTML="";return}
   const m=v.w0+(p.y-v.T0)/(v.B-v.T0)*(v.w1-v.w0),i=R.rg.rods.findIndex(r=>m>=r.top&&m<r.bot);if(i<0){$c("hovD").innerHTML="";return}
   const r=R.rg.rods[i],rm=R.rm.rods[i],n=R.g[i],c=cap(n,R.F);
-  const lines=[{t:`Varilla ${i+1} (${ROD[r.sec][0]}): ${es(r.top,1)} a ${es(r.bot,1)} m`,b:1},{t:`Dog leg: referencia ${es(r.dls,1)} · diseño ${es(rm.dls,1)} °/30 m`},{t:`Carga lateral real: ${es(r.sl)} lbf`,b:1,c:R.bad[i]?'--down':null},{t:`Según el survey de diseño: ${es(rm.sl)} lbf`},{t:`Guías instaladas: ${n} · capacidad ${es(c)} lbf`,c:'--gain'},{t:R.bad[i]?"Contacto sin proteger":"Varilla protegida",b:1,c:R.bad[i]?'--down':'--gain'}];
+  const lines=[{t:`Varilla ${i+1} (${ROD[r.sec][0]}): ${es(r.top,1)} a ${es(r.bot,1)} m`,b:1},{t:`Dog leg: referencia ${es(r.dls,1)} · diseño ${es(rm.dls,1)} °/30 m`},{t:`Carga lateral real: ${es(r.sl)} lbf`,b:1,c:R.bad[i]?'--down':null},{t:`Según el survey de diseño: ${es(rm.sl)} lbf`},{t:`Centralizadores instalados: ${n} · capacidad ${es(c)} lbf`,c:'--gain'},{t:R.bad[i]?"Contacto sin proteger":"Varilla protegida",b:1,c:R.bad[i]?'--down':'--gain'}];
   $c("hovD").innerHTML=`<rect x="${v.ax}" y="${v.yW(Math.max(v.w0,r.top))}" width="${v.W-v.ax}" height="${Math.max(2,v.yW(Math.min(v.w1,r.bot))-v.yW(Math.max(v.w0,r.top)))}" fill="none" stroke="${C_('--head')}" stroke-width="1.2"/>`+tip(Math.min(p.x,v.W-300),p.y,lines,v.W,v.B);
 }
 function csv(){
-  if(!R)return;const f=(v,d=0)=>v.toFixed(d).replace(".",","),rows=[["Varilla","Desde (m)","Hasta (m)","Diámetro","DLS referencia (°/30 m)","DLS diseño (°/30 m)","Carga lateral real (lbf)","Carga lateral según diseño (lbf)","Guías","Capacidad (lbf)","Estado"]];
+  if(!R)return;const f=(v,d=0)=>v.toFixed(d).replace(".",","),rows=[["Varilla","Desde (m)","Hasta (m)","Diámetro","DLS referencia (°/30 m)","DLS diseño (°/30 m)","Carga lateral real (lbf)","Carga lateral según diseño (lbf)","Centralizadores","Capacidad (lbf)","Estado"]];
   R.rg.rods.forEach((r,i)=>rows.push([i+1,f(r.top,2),f(r.bot,2),ROD[r.sec][0].replace("″"," pulg"),f(r.dls,2),f(R.rm.rods[i].dls,2),f(r.sl),f(R.rm.rods[i].sl),R.g[i],f(cap(R.g[i],R.F)),R.bad[i]?"Contacto sin proteger":"Protegida"]));
-  const head=`Pozo: ${$c("cSrc").selectedOptions[0].textContent}; Referencia: ${R.ref.n}; Diseño: ${R.desS.n}; Admisible por guía: ${R.F} lbf`;
+  const head=`Pozo: ${$c("cSrc").selectedOptions[0].textContent}; Referencia: ${R.ref.n}; Diseño: ${R.desS.n}; Admisible por centralizador: ${R.F} lbf`;
   const blob=new Blob(["\ufeff"+head+"\n"+rows.map(r=>r.join(";")).join("\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="diseno_centralizacion.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
 function readFiles(fl){const list=[...fl],bads=[];let left=list.length;list.forEach(f=>{const rd=new FileReader();rd.onload=()=>{const r=parse(String(rd.result),$c("cUnit").value);if(r.sv.length>=3){const sp=(r.sv[r.sv.length-1].md-r.sv[0].md)/(r.sv.length-1);S.files.push({n:f.name.replace(/\.[^.]+$/,"").slice(0,40),k:/gyro|gir/i.test(f.name)||sp<10?"g":/mwd/i.test(f.name)||sp>=20?"m":"o",sv:r.sv})}else bads.push(f.name);if(--left===0){S.ref=Math.max(0,S.files.findIndex(x=>x.k==="g"));S.des=null;S.wc=null;S.K=null;fileList(bads);const ok=S.files[S.ref];if(ok){const l=ok.sv[ok.sv.length-1].md;if(nm("cPump",0)>l)$c("cPump").value=Math.floor(l)}calc()}};rd.readAsText(f)})}
 function fileList(bads=[]){$c("fList").innerHTML=S.files.map((x,i)=>`<p class="note" style="margin:0 0 2px">${x.n}: ${es(x.sv.length)} estaciones, ${es(x.sv[0].md)} a ${es(x.sv[x.sv.length-1].md)} m · <button type="button" class="ej lnk" data-rm="${i}">quitar</button></p>`).join("")+bads.map(n=>`<p class="note" style="margin:0;color:var(--down)">${n}: no se pudieron leer datos (se esperan columnas de profundidad, inclinación y azimut).</p>`).join("");$c("fList").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{S.files.splice(+b.dataset.rm,1);S.ref=0;S.des=null;S.K=null;fileList();calc()})}
+
+// ---- Vida del pozo: desgaste por roce sin proteger (Archard), calibrado con los días entre fallas actuales
+let vraf=0,VD=null;
+function ecoVal(id,def){const e=document.getElementById(id),v=e?parseFloat(String(e.value).replace(",",".")):NaN;return isFinite(v)&&v>0?{v,own:true}:{v:def,own:false}}
+function vidaCalc(){
+  if(!R)return null;const {real,mw,F,rg}=R,mx=Math.max(1,Math.round(nm("cMax",10)));
+  const KG=real.reduce((a,v)=>a+Math.min(mx,need(v,F)),0),gB=alloc(real,KG,F,mx,"d");
+  const eA=real.map((v,i)=>Math.max(0,v-cap(R.g[i],F))),eB=real.map((v,i)=>Math.max(0,v-cap(gB[i],F)));
+  const t1=ecoVal("t1",180),hz=ecoVal("h",730),mA=Math.max(...eA),mB=Math.max(...eB),iA=eA.indexOf(mA),iB=eB.indexOf(mB);
+  const lifeB=mA>0?(mB>0?t1.v*mA/mB:Infinity):null,spm=nm("cSpm",6);
+  return {eA,eB,mA,mB,iA,iB,t1,hz,lifeB,KA:R.g.reduce((a,b)=>a+b,0),KG,spm,stk:nm("cStk",3),rods:rg.rods};
+}
+function vidaDraw(day){
+  const d=VD;if(!d)return;const x0=20,x1=740,L=R.L,T=d.T,xd=m=>x0+(x1-x0)*m/L,xt=t=>x0+(x1-x0)*t/T,mut=C_('--muted'),hd=C_('--head'),rd=C_('--down'),br=C_('--brand');
+  const nA=Math.floor(day/d.t1.v+1e-9),wA=(day-nA*d.t1.v)/d.t1.v,rB=isFinite(d.lifeB)?1/d.lifeB:0,nB=rB?Math.floor(day*rB+1e-9):0,wB=rB?day*rB-nB:0;
+  const col=f=>{f=Math.max(0,Math.min(1,f));return f<.02?"#E6ECF2":`hsl(${Math.round(42-42*f)},${Math.round(75+15*f)}%,${Math.round(68-26*f)}%)`};
+  let s=`<text x="${x0}" y="24" font-size="22" font-weight="700" fill="${hd}">Día ${es(Math.round(day))}</text><text x="${x1}" y="24" text-anchor="end" font-size="13" fill="${mut}">${es(Math.round(day*d.spm*1440))} carreras</text>`;
+  const row=(y,lab,e,m,w,nf,i)=>{let r=`<text x="${x0}" y="${y}" font-size="14" font-weight="700" fill="${hd}">${lab}</text><text x="${x1}" y="${y}" text-anchor="end" font-size="13" font-weight="700" fill="${nf?rd:mut}">${nf?`${es(nf)} intervenci${nf===1?"ón":"ones"}`:"Sin intervenciones"}</text>`;
+    d.rods.forEach((q,k)=>{const f=m>0?e[k]/m*w:0;if(f>=.02)r+=`<rect x="${xd(q.top).toFixed(1)}" y="${y+8}" width="${Math.max(2,xd(q.bot)-xd(q.top)).toFixed(1)}" height="34" fill="${col(f)}"/>`});
+    r=r.replace(`fill="${hd}">${lab}</text>`,`fill="${hd}">${lab}</text><rect x="${x0}" y="${y+8}" width="${x1-x0}" height="34" fill="#E6ECF2"/>`);
+    r+=`<rect x="${x0}" y="${y+8}" width="${x1-x0}" height="34" fill="none" stroke="#C9D3DE"/>`;
+    if(m>0){const xm=xd((d.rods[i].top+d.rods[i].bot)/2),tx=Math.min(x1-70,Math.max(x0+70,xm));r+=`<path d="M${xm} ${y+46} l-6 9 h12z" fill="${rd}"/><text x="${tx}" y="${y+70}" text-anchor="middle" font-size="12" font-weight="700" fill="${rd}">Desgaste ${es(Math.round(w*100))} %</text>`}
+    return r};
+  s+=row(58,"Diseño según "+R.desS.n+` · ${es(d.KA)} centralizadores`,d.eA,d.mA,wA,nA,d.iA);
+  s+=row(150,"Diseño según "+R.ref.n+` · ${es(d.KG)} centralizadores`,d.eB,d.mB,wB,nB,d.iB);
+  const st=L>2000?500:L>800?250:100;for(let m=0;m<=L-st*.4;m+=st)s+=`<text x="${xd(m)}" y="238" text-anchor="${m===0?"start":"middle"}" font-size="11" fill="${mut}">${es(m)} m</text>`;s+=`<text x="${x1}" y="238" text-anchor="end" font-size="11" fill="${mut}">${es(L)} m (bomba)</text>`;
+  // línea de tiempo
+  s+=`<text x="${x0}" y="272" font-size="14" font-weight="700" fill="${hd}">Línea de tiempo: cada marca es una intervención</text>`;
+  const lane=(y,per,c)=>{let r=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="#C9D3DE" stroke-width="6" stroke-linecap="round"/><line x1="${x0}" x2="${xt(day)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+    if(isFinite(per))for(let t=per;t<=day+1e-9;t+=per)r+=`<rect x="${xt(t)-3}" y="${y-11}" width="6" height="22" rx="2" fill="${rd}"/>`;return r};
+  s+=`<text x="${x0}" y="294" font-size="12" fill="${mut}">Según ${R.desS.n}</text>`+lane(304,d.t1.v,"#8A97A6");
+  s+=`<text x="${x0}" y="328" font-size="12" fill="${mut}">Según ${R.ref.n}</text>`+lane(338,d.lifeB,br);
+  const ts=T>1000?365:T>400?180:90;for(let t=0;t<=T+1;t+=ts)s+=`<text x="${xt(t)}" y="362" text-anchor="${t===0?"start":"middle"}" font-size="11" fill="${mut}">${es(t)} d</text>`;
+  $c("chV").innerHTML=s;
+}
+function vidaPlay(){
+  cancelAnimationFrame(vraf);VD=vidaCalc();if(!VD)return;const d=VD;
+  if(d.lifeB===null){$c("vIdea").textContent="Con el diseño actual ninguna varilla queda con contacto sin proteger: el modelo no puede explicar las fallas actuales por roce. Pruebe con menos centralizadores o con el diseño según el survey de diseño.";$c("chV").innerHTML="";$c("vCmp").innerHTML="";$c("vEco").hidden=true;return}
+  const T=Math.max(d.hz.v,Math.min(1825,isFinite(d.lifeB)?d.lifeB*1.05:d.hz.v));d.T=T;
+  const rA=d.rods[d.iA],ratio=d.lifeB/d.t1.v,lb=isFinite(d.lifeB)?es(Math.round(d.lifeB))+" días":"sin falla por roce";
+  $c("vIdea").innerHTML=`El tubing se desgasta donde la varilla roza sin protección. El desgaste crece con la carga lateral sin proteger y con las carreras acumuladas. El modelo se calibra con <b>${es(d.t1.v)} días entre fallas</b>${d.t1.own?" (dato ingresado en el simulador económico)":" (ejemplo del simulador económico)"}: en ese plazo la varilla más cargada, entre ${es(rA.top)} y ${es(rA.bot)} m, llega al 100 %.`;
+  const nA=Math.floor(T/d.t1.v),nB=isFinite(d.lifeB)?Math.floor(T/d.lifeB):0;
+  $c("vCmp").innerHTML=`<div><span>Diseño según ${R.desS.n}</span><b>${es(d.t1.v)} días entre fallas</b><small>${es(nA)} intervenciones en ${es(Math.round(T))} días</small></div><div class="on"><span>Diseño según ${R.ref.n}</span><b>${lb}</b><small>${isFinite(d.lifeB)?`${es(ratio,1)} veces más · ${es(nB)} intervenciones en ${es(Math.round(T))} días`:"Ninguna varilla queda con contacto sin proteger"}</small></div>`+
+   `<p>Casos publicados: YPF en Aguada Toledo pasó de un pulling cada 65 días a más de 500 días (unas 7,7 veces); Tecpetrol en El Tordillo, de 2 a 3 meses a más de un año (unas 4 a 6 veces).${isFinite(d.lifeB)?"":" Sin roce sin proteger, la vida queda limitada por otras causas (bomba, corrosión, fatiga), que este modelo no calcula; use como referencia esos casos publicados."}</p>`;
+  $c("vEco").hidden=!document.getElementById("t2");$c("vEco").textContent=isFinite(d.lifeB)?`Llevar ${es(Math.round(d.lifeB))} días al simulador económico`:"Llevar 365 días (caso publicado) al simulador económico";
+  $c("vNote").textContent="Modelo de desgaste proporcional a la carga sin proteger por la distancia recorrida (Archard). Supone que la falla actual es por roce de la varilla contra el tubing, con el mismo régimen de bombeo en los dos diseños; no considera el desgaste de los centralizadores, la corrosión ni la arena. El resultado es relativo: compara diseños, no predice la fecha exacta de la próxima falla.";
+  let t0=0;const dur=9000;const step=ts=>{if(!t0)t0=ts;const f=Math.min(1,(ts-t0)/dur);vidaDraw(T*f);if(f<1)vraf=requestAnimationFrame(step)};vraf=requestAnimationFrame(step);
+}
+function vidaToggle(){const p=$c("cVida"),on=p.hidden;p.hidden=!on;$c("cVidaB").setAttribute("aria-pressed",String(on));if(on){vidaPlay();p.scrollIntoView({behavior:"smooth",block:"start"})}else cancelAnimationFrame(vraf)}
 function init(){
   srcOptions();srcNote();
   $c("cSrc").onchange=()=>{S.src=$c("cSrc").value;S.ref=0;S.des=null;S.wc=null;S.K=null;srcNote();if(S.src==="il")$c("cPump").value=1500;else if(S.src!=="re"){const L=LIB[S.src],l=Math.min(L.g[L.g.length-1][0],L.m[L.m.length-1][0]);$c("cPump").value=Math.floor(l/10)*10}calc()};
@@ -1186,6 +1244,8 @@ function init(){
   ["cStk","cSpm"].forEach(id=>$c(id).addEventListener("input",redraw));
   $c("cRun").onclick=()=>S.run?stopRun():startRun();
   $c("cCsv").onclick=csv;
+  $c("cVidaB").onclick=vidaToggle;$c("vPlay").onclick=vidaPlay;
+  $c("vEco").onclick=()=>{const t=document.getElementById("t2");if(!t||!VD)return;t.value=isFinite(VD.lifeB)?Math.round(VD.lifeB):365;const t1=document.getElementById("t1");if(t1&&!(parseFloat(t1.value)>0))t1.value=VD.t1.v;t.dispatchEvent(new Event("input",{bubbles:true}));if(typeof setTab==="function")setTab("eco");else{const b=document.querySelector('[data-tab="eco"],#tabEco');if(b)b.click()}};
   document.querySelectorAll("button[data-win]").forEach(b=>b.onclick=()=>{S.win=+b.dataset.win;document.querySelectorAll("button[data-win]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));redraw()});
   const el=$c("chD");el.addEventListener("pointermove",hov);el.addEventListener("pointerdown",hov);el.addEventListener("pointerleave",()=>{const h=$c("hovD");if(h)h.innerHTML=""});
 }
