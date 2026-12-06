@@ -611,7 +611,7 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
         <div class="legend">
           <span><i style="background:var(--brand);height:3px"></i><span id="lgRef">Referencia (pozo real)</span></span>
           <span><i style="background:var(--now);height:3px"></i><span id="lgDes">Survey de diseño</span></span>
-          <span><i style="background:var(--gain)"></i>Centralizador</span>
+          <span><i style="background:#A7B1BC;outline:1px solid #4A5563"></i>Cupla</span><span><i style="background:var(--gain)"></i>Centralizador</span>
           <span><i style="background:var(--down)"></i>Contacto sin proteger</span>
           <span><i style="background:var(--gain);height:3px"></i>Capacidad de los centralizadores</span>
         </div>
@@ -1191,7 +1191,7 @@ function draw(){
   const band=(a,b,c)=>{let p="",q="";for(let k=k0;k<=k1;k++){const y=yW(k*DS).toFixed(1);p+=(k===k0?"M":"L")+(xs(k)+a).toFixed(1)+" "+y;q="L"+(xs(k)+b).toFixed(1)+" "+y+q}return`<path d="${p}${q}Z" fill="${c}"/>`};
   const Ro=Math.max(Rto,Rti+2.5);
   s+=wall(-Rc,mut,3)+wall(Rc,mut,3)+band(-Ro,-Rti,C_('--text'))+band(Rti,Ro,C_('--text'))+`<g id="rodG"></g></g>`;
-  s+=`<text x="${cx}" y="${T0-4}" text-anchor="middle" font-size="10.5"><tspan fill="${mut}">casing</tspan><tspan fill="${mut}"> · </tspan><tspan fill="${C_('--text')}">tubing</tspan><tspan fill="${mut}"> · </tspan><tspan fill="${C_('--brand')}">varilla</tspan><tspan fill="${mut}"> · </tspan><tspan fill="${C_('--gain')}">centralizador</tspan></text>`;
+  s+=`<text x="${cx}" y="${T0-4}" text-anchor="middle" font-size="10.5"><tspan fill="${mut}">casing</tspan><tspan fill="${mut}"> · </tspan><tspan fill="${C_('--text')}">tubing</tspan><tspan fill="${mut}"> · </tspan><tspan fill="${C_('--brand')}">varilla</tspan><tspan fill="${mut}"> · </tspan><tspan fill="#7D8896">cupla</tspan><tspan fill="${mut}"> · </tspan><tspan fill="${C_('--gain')}">centralizador</tspan></text>`;
   const exL=sA*1000/(H/(w1-w0));
   s+=`<text x="${cx}" y="${B+14}" text-anchor="middle" font-size="10.5" fill="${mut}">Escala lateral ×${es(exL,exL<10?1:0)}</text>`;
   const dx0=346,dx1=520,dIn=[...rg.rods,...rm.rods].filter(r=>r.bot>w0&&r.top<w1),dmx=Math.max(3,...dIn.map(r=>r.dls)),dst=nice(dmx*1.1/4),dm=dst*Math.ceil(dmx*1.05/dst),xd=v=>dx0+(dx1-dx0)*Math.min(1,v/dm);
@@ -1231,7 +1231,8 @@ function rodsAt(off){
     const pts=[[xAt(top),yW(top)]];for(let q=Math.floor(top/DS)+1;q*DS<bot;q++)pts.push([xr[q-e0],yW(q*DS)]);pts.push([xAt(bot),yW(bot)]);
     sR+=`<path d="M${pts.map(([x,y])=>(x-wR/2).toFixed(1)+" "+y.toFixed(1)).join("L")}L${pts.reverse().map(([x,y])=>(x+wR/2).toFixed(1)+" "+y.toFixed(1)).join("L")}Z" fill="${col}"/>`;
     // cupla en el tope de la varilla
-    if(i>0&&r.sec!=="sb15"&&r.top+off>=mA){const wC=cplOf(r.sec,tubK)[0]*PXMM,yc=yW(r.top+off);sC+=`<rect x="${(xAt(r.top+off)-wC/2).toFixed(1)}" y="${(yc-4.5).toFixed(1)}" width="${wC.toFixed(1)}" height="9" rx="2.5" fill="${col}" stroke="${card}" stroke-width="1"/>`}
+    // cupla: manguito de acero (gris, extremos rectos, línea de unión al medio), distinto de la varilla y del centralizador
+    if(i>0&&r.sec!=="sb15"&&r.top+off>=mA){const wC=cplOf(r.sec,tubK)[0]*PXMM,yc=yW(r.top+off),xc=xAt(r.top+off),hC=7;sC+=`<rect x="${(xc-wC/2).toFixed(1)}" y="${(yc-hC/2).toFixed(1)}" width="${wC.toFixed(1)}" height="${hC}" rx="1" fill="#A7B1BC" stroke="#4A5563" stroke-width="1.2"/><line x1="${(xc-wC/2+2).toFixed(1)}" x2="${(xc+wC/2-2).toFixed(1)}" y1="${yc.toFixed(1)}" y2="${yc.toFixed(1)}" stroke="#4A5563" stroke-width="1"/>`}
     // centralizadores: cuerpo con extremos cónicos y aletas, del diámetro interior del tubing
     const ng=g[i];if(ng>0){const sp=Lr/ng*H/(w1-w0),h=Math.max(4,Math.min(16,sp*.62)),wG=(ID-3)*PXMM/2,rr=Math.min(wG-2,wR/2+1.5);
       for(let q=0;q<ng;q++){const m=r.top+off+Lr*(q+.5)/ng;if(m<mA||m>mB)continue;const x=xAt(m),yy=yW(m),a=h/2,b=h/4.5;
