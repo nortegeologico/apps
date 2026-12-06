@@ -1033,7 +1033,7 @@ function fillSel(){
   if(S.ref>=sv.length||S.ref<0)S.ref=Math.max(0,sv.findIndex(s=>s.k==="g"));
   if(S.des===null||(typeof S.des==="number"&&S.des>=sv.length)){const m=sv.findIndex((s,i)=>s.k==="m"&&i!==S.ref);S.des=m>=0?m:sv.length>1?(S.ref===0?1:0):"r30"}
   ref.innerHTML=sv.map((s,i)=>`<option value="${i}">${s.n}</option>`).join("");ref.value=String(S.ref);
-  des.innerHTML=sv.map((s,i)=>`<option value="${i}">${s.n}</option>`).join("")+`<optgroup label="Referencia remuestreada">`+[10,30,60].map(v=>`<option value="r${v}">Referencia cada ${v} m</option>`).join("")+`</optgroup>`;des.value=String(S.des);
+  des.innerHTML=sv.map((s,i)=>`<option value="${i}">${s.n}</option>`).join("")+`<optgroup label="Referencia remuestreada">`+[10,30,60].map(v=>`<option value="r${v}">Survey cada ${v} m (de la referencia)</option>`).join("")+`</optgroup>`;des.value=String(S.des);
 }
 function srcOptions(){
   const codes=Object.keys(LIB).sort();
