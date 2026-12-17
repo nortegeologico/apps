@@ -1803,7 +1803,7 @@ return{init,open,refresh,tick,play,running:()=>B.run||B.runC,stop:()=>{if(B.run|
 const TABS={pres:["pres","tbPres","#presentacion"],cen:["cen","tbCen","#practico"],eco:["eco","tbEco","#economico"]};
 function tabFromHash(h){return h==="#practico"||h==="#centralizacion"?"cen":h==="#economico"?"eco":"pres"}
 function track(d){if(location.protocol==="file:"||document.documentElement.classList.contains("pdfmode"))return;try{fetch(INFORME_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d),keepalive:true}).catch(()=>{})}catch(e){}}
-const ORIG=(()=>{const q=new URLSearchParams(location.search);if(q.get("o"))return({qr:"Código QR",pdf:"Link del PDF",mail:"Mail"})[q.get("o")]||q.get("o");try{return document.referrer?new URL(document.referrer).hostname:"Directo"}catch(e){return "Directo"}})();
+const ORIG=(()=>{const q=new URLSearchParams(location.search);if(q.get("o"))return({qr:"Código QR",pdf:"Link del PDF",mail:"Mail",web:"Web Norte Geolog","directo-simulmd":"Directo (link viejo /simulmd)"})[q.get("o")]||q.get("o");try{return document.referrer?new URL(document.referrer).hostname:"Directo"}catch(e){return "Directo"}})();
 // Registro de visitas: va a la misma planilla que la web (hoja Visitas, una fila por sesión que se completa mientras dura la visita).
 // Mide tiempo total, tiempo con la página a la vista, tiempo por sección y diapositiva, scroll, clics y contactos. ?interno=1 marca el navegador como propio.
 const VISITAS_URL="https://script.google.com/macros/s/AKfycby7vb1mlXdNtTg6ETs_EqjBADlIYyz5M7v3dTTbuGZcvL43e5hSsc8UmD2Mu53W_8hIVg/exec";
