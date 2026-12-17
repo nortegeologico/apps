@@ -629,7 +629,7 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
       </div>
       <div class="panel" id="bPanel" hidden>
         <h3><span class="badge">F</span>La bomba en funcionamiento y la instalación de fondo</h3>
-        <p class="idea">Corte de la bomba con el ciclo calculado: el pistón se mueve con la carrera efectiva (la de superficie menos el estiramiento de varillas y tubing), las válvulas abren y cierran por presión, y la carta dinamométrica de fondo se dibuja al mismo tiempo. Escala vertical comprimida.</p>
+        <p class="idea">Corte de la bomba con el ciclo calculado con la ecuación de onda: el pistón se mueve con la carrera que le llega por la sarta, las válvulas abren y cierran por presión y las cartas de superficie y de fondo se dibujan al mismo tiempo. El esquema de la sarta se mueve con el mismo ciclo. Escala vertical comprimida.</p>
         <div class="cbar"><button type="button" class="ej" id="bRun" aria-pressed="false">▶ Bombear</button>
           <div class="field bsl"><label for="bSlow">Velocidad</label><select id="bSlow"><option value="1">Real</option><option value="0.5">Lenta</option><option value="0.25">Muy lenta</option></select></div>
           <button type="button" class="ej lnk" id="bClose">Cerrar</button></div>
@@ -638,7 +638,7 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
         <div class="bgrid">
           <div class="bcv"><canvas id="bCv" data-h="640" role="img" aria-label="Corte de la bomba en funcionamiento"></canvas></div>
           <div>
-            <canvas id="bCard" data-h="300" role="img" aria-label="Carta dinamométrica de fondo"></canvas>
+            <canvas id="bCard" data-h="560" role="img" aria-label="Cartas dinamométricas de superficie y de fondo"></canvas>
             <div class="bk" id="bK"></div>
             <p class="warn" id="bW" hidden></p>
           </div>
@@ -648,6 +648,7 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
           <div class="field"><label for="bFill">Llenado de la bomba<small>% del barril con líquido</small></label><input id="bFill" type="number" min="5" max="100" step="5" value="100"></div>
           
           <div class="field bchk"><label for="bGas">Gas libre en la entrada<small>si el llenado es incompleto por gas y no por falta de fluido</small></label><input type="checkbox" id="bGas"></div>
+          <div class="field"><label for="bNu">Amortiguamiento<small>factor adimensional de la ecuación de onda; ajústelo con una carta medida</small></label><input id="bNu" type="number" min="0" max="0.5" step="0.01" value="0.3" inputmode="decimal"></div>
           <div class="field"><label for="bSp">Espaciado<small>m, luz entre válvulas al fondo de la carrera</small></label><input id="bSp" type="number" min="0.05" step="0.05" value="0.5"></div>
           <div class="field"><label for="bPc">Presión de casing<small>kg/cm²</small></label><input id="bPc" type="number" min="0" step="0.5" value="0"></div>
           <div class="field"><label for="bCas">Casing</label><select id="bCas"><option value="4.5">4 1/2″</option><option value="5.5" selected>5 1/2″</option><option value="7">7″</option></select></div>
@@ -660,7 +661,7 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
           <div><div id="bBha"></div><button type="button" class="ej lnk" id="bAdd">+ Agregar componente</button></div>
           <div><svg id="bStack" role="img" aria-label="Esquema de la instalación de fondo, no a escala" style="width:100%;height:auto"></svg><p class="note">Esquema no a escala, ordenado por profundidad.</p><ul class="bobs" id="bObs" hidden></ul></div>
         </div>
-        <p class="note">Cálculo del ciclo: movimiento armónico en superficie; el pistón se atrasa por el estiramiento elástico de varillas y tubing (constantes elásticas de API RP 11L; el tubing se estira solo por debajo del ancla). La presión de descarga es la columna de fluido hasta la bomba; la de entrada, la columna sobre la bomba más la presión de casing. Las válvulas abren por diferencia de presión; con llenado incompleto queda un vacío en la cámara y el pistón baja sobre él con la viajera cerrada (golpe de fluido); si se marca gas libre, el gas se comprime y expande a temperatura constante. No incluye la ecuación de onda, la fricción ni la presión en boca de pozo, ni las pérdidas por escurrimiento entre pistón y barril. Medidas según norma: tubing, cupla y casing API 5CT; niple de asiento y diámetros de pistón API 11AX; varillas y cuplas API 11B; pesos y constantes elásticas API RP 11L. Largos de barril y pistón, ilustrativos.</p>
+        <p class="note">Cálculo del ciclo: la sarta se resuelve con la ecuación de onda amortiguada en diferencias finitas (método de Gibbs y Everitt-Jennings), con el peso, el área y la constante elástica de cada tramo según API RP 11L. Arriba, movimiento armónico del vástago pulido; abajo, la bomba: las válvulas abren por presión, el líquido se comprime (1,5 GPa) y, si se marca, el gas libre se comprime a temperatura constante. Sin ancla, el tubing se estira con la carga de fluido y mueve el barril. La carta de superficie suma el peso de las varillas en el fluido. El esquema de la sarta y la bomba se mueven con el mismo ciclo. El roce de las varillas contra el tubing se calcula con la carga lateral de cada varilla según el survey de referencia y un coeficiente de 0,2 (acero sobre acero). No incluye la geometría real de la unidad de bombeo ni la presión en boca de pozo. Medidas según norma: tubing, cupla y casing API 5CT; niple de asiento y diámetros de pistón API 11AX; varillas y cuplas API 11B; pesos y constantes elásticas API RP 11L. Largos de barril y pistón, ilustrativos.</p>
       </div>
     </div>
 
@@ -1328,10 +1329,15 @@ function rodsAt(off,dir){
   const el=$c("rodG");if(el)el.innerHTML=sR+sC+sG+sS+sP;
 }
 let raf=0,t0=0;
-function loop(ts){if(!S.run)return;if(!t0)t0=ts;const per=60/Math.max(1,nm("cSpm",6)),ph=((ts-t0)/1000%per)/per,off=V?V.stk/2*(1-Math.cos(2*Math.PI*ph)):0;rodsAt(off,Math.sin(2*Math.PI*ph)>=0?"down":"up");const sp=Math.abs(Math.sin(2*Math.PI*ph));document.querySelectorAll("#rodG .spark").forEach(c=>c.setAttribute("opacity",(.25+.75*sp).toFixed(2)));raf=requestAnimationFrame(loop)}
-function startRun(){if(!R)return;S.run=true;t0=0;const b=$c("cRun");b.setAttribute("aria-pressed","true");b.textContent="■ Detener";raf=requestAnimationFrame(loop)}
-function stopRun(){if(!S.run)return;S.run=false;cancelAnimationFrame(raf);const b=$c("cRun");b.setAttribute("aria-pressed","false");b.textContent="▶ Poner en marcha";rodsAt(0)}
-const redraw=()=>{const was=S.run;stopRun();draw();if(was)startRun()};
+// la sarta se mueve con el ciclo calculado de la bomba (ecuación de onda): a cada profundidad, su propio desplazamiento
+function loop(ts){if(!S.run)return;let off=0,dir="up",th=0;
+  if(V){const mc=(V.w0+V.w1)/2,atP=V.P&&V.w1>=V.P.L-25,r=typeof BOMBA!=="undefined"?BOMBA.tick(ts,mc,atP):null;
+    if(r){off=r.off;dir=r.dir;th=r.th}else{if(!t0)t0=ts;const per=60/Math.max(1,nm("cSpm",6)),ph=((ts-t0)/1000%per)/per;th=2*Math.PI*ph;off=V.stk/2*(1+Math.cos(th));dir=Math.sin(th)>=0?"up":"down"}}
+  rodsAt(off,dir);const sp=Math.abs(Math.sin(th));document.querySelectorAll("#rodG .spark").forEach(c=>c.setAttribute("opacity",(.25+.75*sp).toFixed(2)));raf=requestAnimationFrame(loop)}
+function startRun(fromB){if(!R)return;if(S.run)return;S.run=true;t0=0;const b=$c("cRun");b.setAttribute("aria-pressed","true");b.textContent="■ Detener";if(!fromB&&typeof BOMBA!=="undefined")BOMBA.play(true,true);raf=requestAnimationFrame(loop)}
+function stopRun(fromB){if(!S.run)return;S.run=false;cancelAnimationFrame(raf);const b=$c("cRun");b.setAttribute("aria-pressed","false");b.textContent="▶ Poner en marcha";if(!fromB&&typeof BOMBA!=="undefined")BOMBA.play(false,true);rodsAt(0)}
+const setRun=on=>on?startRun(true):stopRun(true);
+const redraw=()=>{const was=S.run;stopRun(true);draw();if(was)startRun(true)};
 function hov(e){
   if(!R||!V)return;const s=$c("chD"),p=svgPt(s,e),v=V;
   if(p.x<v.ox1+16){$c("hovD").innerHTML="";if(e.type==="pointerdown"){S.wc=Math.max(0,Math.min(R.L,(p.y-v.T0)/(v.B-v.T0)*R.L));redraw()}return}
@@ -1424,7 +1430,7 @@ function init(){
   document.querySelectorAll("button[data-win]").forEach(b=>b.onclick=()=>{S.win=+b.dataset.win;document.querySelectorAll("button[data-win]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));redraw()});
   const el=$c("chD");el.addEventListener("pointermove",hov);el.addEventListener("pointerdown",hov);el.addEventListener("pointerleave",()=>{const h=$c("hovD");if(h)h.innerHTML=""});
 }
-return{init,res:()=>R,ROD,TUB,calc:()=>calc(),draw:redraw,stop:stopRun,_:{lens,parse,ilustrativo,every,grid,rods,rodsS,alloc,taut,cplOf,ROD,TUB,S}};
+return{init,setRun,res:()=>R,ROD,TUB,calc:()=>calc(),draw:redraw,stop:stopRun,_:{lens,parse,ilustrativo,every,grid,rods,rodsS,alloc,taut,cplOf,ROD,TUB,S}};
 })();
 
 /* ================= Vista de la bomba: ciclo de bombeo, válvulas, fluido, carta dinamométrica de fondo ================= */
@@ -1446,43 +1452,43 @@ const B={bub:[],comp:null,custom:[],L:null,run:false,raf:0,t0:0,last:0,cyc:null,
    Fondo: el pistón se atrasa respecto de la superficie por el estiramiento de varillas y tubing: p = s − δ·F/Fo.
    Cámara (entre válvula fija y viajera): V = A·(espaciado + p), con líquido y vacío cuando el llenado es incompleto (golpe de fluido). Válvulas por presión:
    viajera abre cuando la cámara llega a la presión de descarga; fija abre cuando baja a la presión de entrada.     */
-function stepChamber(st,p,M){
-  const V=M.A*(M.sp+p),Vp=M.A*(M.sp+st.p),dV=V-Vp;let VL=st.VL,VG=st.VG,P=st.P,tv=false,sv=false,qin=0,qout=0;
-  if(dV>=0){                                       // la cámara se agranda: viajera cerrada
-    const free=Math.max(0,V-VL);
-    if(M.mode==="gas"&&VG>1e-12)P=st.P*VG/Math.max(free,1e-12);
-    else if(M.mode==="pound"&&VG>1e-12)P=M.Pi;
-    else P=free>VL*1e-9+1e-12?-1:st.P;
-    if(P<=M.Pi+1e-6){sv=true;
-      const VGi=M.mode==="gas"?(VG>1e-12?st.P*VG/M.Pi:0):(M.mode==="pound"?VG:0),Vin=Math.max(0,free-VGi);
-      qin=M.f*Vin;VL+=qin;VG=VGi+(1-M.f)*Vin;P=M.Pi}
-    else VG=free;
-  }else{                                           // la cámara se achica: fija cerrada
-    const free=V-VL;
-    if(M.mode==="gas"&&VG>1e-12&&free>1e-12)P=st.P*VG/free;
-    else if(M.mode==="pound"&&free>1e-12)P=M.Pi;
-    else P=M.Pd+1;
-    if(P>=M.Pd){tv=true;
-      let VGd=M.mode==="gas"?(VG>1e-12?st.P*VG/M.Pd:0):0;const out=Math.max(0,VL+VGd-V),og=Math.min(VGd,out);
-      VGd-=og;qout=out-og;VL-=qout;VG=VGd;P=M.Pd}
-    else VG=Math.max(0,free);
-  }
-  const F=tv?0:Math.max(0,Math.min(M.Fo,(M.Pd-P)*M.A));
-  return{p,VL,VG,P,tv,sv,qin,qout,F};
+/* Cámara entre válvula fija y viajera. Contenido: líquido (VL, volumen a la presión de entrada, compresible con módulo K),
+   vacío (VV, golpe de fluido) y gas libre opcional (nG = P·V, isotérmico). Las válvulas abren por presión. */
+function chamber(st,p,M){
+  const V=Math.max(1e-9,M.A*(M.sp+p)),dV=V-st.V;let VL=st.VL,VV=st.VV,nG=st.nG,P,tv=false,sv=false,qin=0,qout=0;
+  const vl=P=>VL*(1-(P-M.Pi)/M.K);                      // volumen del líquido a la presión P
+  const solve=()=>{if(nG>1e-12){let lo=1e3,hi=5e8;for(let k=0;k<40;k++){const m=(lo+hi)/2;if(vl(m)+nG/m>V)lo=m;else hi=m}return(lo+hi)/2}
+    return V>=VL?M.Pi:M.Pi+M.K*(VL-V)/VL};               // con vacío la presión queda en la de entrada; sin vacío, el líquido se comprime
+  P=solve();
+  if(dV>0&&P<=M.Pi+1){                                   // la fija abre: entra fluido al espacio nuevo
+    sv=true;P=M.Pi;const nuevo=Math.max(0,V-(vl(M.Pi)+nG/M.Pi+VV));qin=M.f*nuevo;VL+=qin;
+    if(M.mode==="gas")nG+=M.Pi*(1-M.f)*nuevo;else VV+=(1-M.f)*nuevo}
+  else if(dV<0&&P>=M.Pd){                                // la viajera abre: sale el exceso a la presión de descarga
+    tv=true;P=M.Pd;let ex=vl(M.Pd)+nG/M.Pd-V;const g=Math.min(nG/M.Pd,Math.max(0,ex));nG-=g*M.Pd;ex-=g;
+    if(ex>0){qout=ex/(1-(M.Pd-M.Pi)/M.K);VL-=qout}}
+  VV=nG>1e-12?0:Math.max(0,V-VL);
+  const F=Math.max(0,(M.Pd-P)*M.A);
+  return{V,VL,VV,nG,P,tv,sv,qin,qout,F,VG:nG>1e-12?nG/P:VV};
 }
+/* Sarta de varillas: ecuación de onda amortiguada en diferencias finitas (masas concentradas, Everitt-Jennings / Gibbs).
+   Arriba: movimiento armónico del vástago pulido. Abajo: la bomba (carga de la cámara). Se simulan ciclos hasta el régimen y se guarda el último. */
 function cycle(M){
-  const N=720,out=[];let st={p:0,VL:M.A*M.sp,VG:0,P:M.Pd};
-  if(M.mode!=="liq"){st.VG=M.mode==="gas"?M.A*M.sp*.3:0;st.VL=M.A*M.sp-st.VG}
-  for(let c=0;c<6;c++){const last=c===5;
-    for(let i=1;i<=N;i++){const th=2*Math.PI*i/N,s=M.S/2*(1-Math.cos(th));
-      let lo=Math.max(-M.d,s-M.d),hi=s,r=null;
-      if(M.d<1e-6)r=stepChamber(st,s,M);
-      else{const g=p=>{const q=stepChamber(st,p,M);return[p-s+M.d*q.F/M.Fo,q]};
-        let a=g(lo),b=g(hi);
-        if(a[0]>=0)r=a[1];else if(b[0]<=0)r=b[1];
-        else{for(let k=0;k<40;k++){const m=(lo+hi)/2,q=g(m);if(q[0]>0){hi=m;b=q}else{lo=m;a=q}}r=b[1];r.F=Math.max(0,Math.min(M.Fo,M.Fo*(s-r.p)/M.d))}}
-      if(last)out.push({th,s,p:r.p,F:r.F,P:r.P,tv:r.tv,sv:r.sv,qin:r.qin,qout:r.qout,VL:r.VL,VG:r.VG,V:M.A*(M.sp+r.p)});
-      st=r}}
+  const nE=M.nE,u=new Float64Array(nE+1),v=new Float64Array(nE+1),mN=new Float64Array(nE+1),ke=M.ke,me=M.me;
+  for(let e=0;e<nE;e++){mN[e]+=me[e]/2;mN[e+1]+=me[e]/2}
+  const om=2*Math.PI*M.spm/60,per=60/M.spm,dt=Math.min(M.dtMax,per/2000),nSt=Math.ceil(per/dt),h=per/nSt,NS=720,out=[];
+  let st={V:M.A*M.sp,VL:M.A*M.sp/(1-(M.Pd-M.Pi)/M.K),VV:0,nG:0},F=0;
+  for(let c=0;c<6;c++){const last=c===5;let next=0;
+    for(let i=1;i<=nSt;i++){const t=i*h,th=om*t,s=M.S/2*(1-Math.cos(th));
+      u[0]=s;
+      for(let k=1;k<=nE;k++){let f=ke[k-1]*(u[k-1]-u[k]);if(k<nE)f-=ke[k]*(u[k]-u[k+1]);else f-=F;if(M.drag[k])f-=M.drag[k]*Math.tanh(v[k]/.01);v[k]+=(f/mN[k]-M.c*v[k])*h}
+      for(let k=1;k<=nE;k++)u[k]+=v[k]*h;
+      // tubing sin anclar: el barril se mueve con la carga de fluido; posición del pistón y carga se resuelven juntas
+      let p=u[nE],r=chamber(st,p,M);
+      if(M.Ct>0){let lo=u[nE]-M.Ct*M.Pd*M.A,hi=u[nE];for(let k=0;k<32;k++){const m=(lo+hi)/2,q=chamber(st,m,M);if(m-u[nE]+M.Ct*q.F>0)hi=m;else lo=m}p=(lo+hi)/2;r=chamber(st,p,M)}
+      st=r;F=r.F;
+      if(last){if(i===1)out.length=0;
+        if(i*NS>=next*nSt&&next<NS){next++;out.push({th:th%(2*Math.PI),s,p,F,P:r.P,tv:r.tv,sv:r.sv,qin:r.qin,qout:r.qout,VL:r.VL,VG:r.VG,V:r.V,prl:M.Wrf+ke[0]*(u[0]-u[1]),Fr:ke[nE-1]*(u[nE-1]-u[nE]),U:Float32Array.from(u)})}
+        else if(out.length){const o=out[out.length-1];o.qin+=r.qin;o.qout+=r.qout;o.tv=o.tv||r.tv;o.sv=o.sv||r.sv}}}}
   return out;
 }
 
@@ -1495,14 +1501,27 @@ function params(R){
   const FT=3.28084,FoL=Fo*LBF;let dr=0;const tp=CEN._.S.taper,EL=CEN._.lens(L).len;tp.forEach((t,i)=>{const len=EL[i];dr+=FoL*(ER[t.d]||ER["0.75"])*len*FT*IN});
   const tb=CEN.TUB[R.tubK],AtI=Math.PI/4*((tb[2]/25.4)**2-(tb[1]/25.4)**2),Et=12/(30e6*AtI),anc=B.comp&&B.comp.ancla.on,La=anc?Math.min(L,Math.max(0,+B.comp.ancla.z||0)):0,dt=FoL*Et*(anc?Math.max(0,L-La):L)*FT*IN;
   const fill=Math.min(100,Math.max(5,nb("bFill",100)))/100,mode=fill>=.999?"liq":($b("bGas").checked?"gas":"pound"),sp=Math.max(.05,nb("bSp",.5));
-  return{S,spm,pl,A,L,Pd,Pi,Pc,Fo,dr,dt,d:dr+dt,f:fill,mode,sp,R,anc,La};
+  // sarta para la ecuación de onda: elementos de ~15 m; E de cada tramo según su constante elástica (API RP 11L)
+  const PSI=6894.757,nE=Math.max(30,Math.min(200,Math.ceil(L/15))),dx=L/nE,cuts=[];{let acc=0;tp.forEach((t,i)=>{acc+=EL[i];cuts.push([acc,t.d])})}
+  const secAt=m=>{for(const[c,d]of cuts)if(m<=c+1e-6)return d;return cuts[cuts.length-1][1]},ke=new Float64Array(nE),me=new Float64Array(nE);let Wrf=0,amax=0;
+  for(let e=0;e<nE;e++){const d=secAt((e+.5)*dx),rd=CEN.ROD[d],Ai=Math.PI/4*rd[2]**2,Epsi=12/((ER[d]||ER["0.75"])*Ai),EA=Epsi*PSI*Ai*IN*IN,w=rd[1]*1.488164;
+    ke[e]=EA/dx;me[e]=w*dx;Wrf+=w*G0*dx*(1-rho/7850);amax=Math.max(amax,Math.sqrt(EA/w))}
+  // rozamiento varilla-tubing (Coulomb): fuerza normal de cada varilla según el survey de referencia, μ = 0,2 acero sobre acero
+  const mu=.2,Nn=new Float64Array(nE+1);if(R.rg&&R.rg.rods)R.rg.rods.forEach(r=>{const Nr=r.sl/LBF,a=r.top/dx,b=Math.min(nE,r.bot/dx);for(let e=Math.floor(a);e<Math.ceil(b)&&e<nE;e++){const f=(Math.min(b,e+1)-Math.max(a,e))/(b-a||1)*Nr;Nn[e]+=f/2;Nn[e+1]+=f/2}});
+  const drag=Nn.map(x=>mu*x),dragT=drag.reduce((a,b)=>a+b,0);
+  const nu=Math.max(0,Math.min(.5,nb("bNu",.3))),c=nu*Math.PI*amax/(2*L),Ct=(anc?Math.max(0,L-La):L)/(30e6*PSI*AtI*IN*IN),K=1.5e9;
+  return{S,spm,pl,A,L,Pd,Pi,Pc,Fo,dr,dt,d:dr+dt,f:fill,mode,sp,R,anc,La,nE,ke,me,Wrf,c,nu,Ct,K,drag,dragT,mu,dtMax:.8*dx/amax};
 }
 function compute(){
   const R=CEN.res();if(!R)return null;const M=params(R),cy=cycle(M);
   const qL=cy.reduce((a,c)=>a+c.qout,0),qIn=cy.reduce((a,c)=>a+c.qin,0),pmin=Math.min(...cy.map(c=>c.p)),pmax=Math.max(...cy.map(c=>c.p)),Sp=pmax-pmin;
   const day=M.spm*1440,teo=M.A*M.S*day,ef=teo>0?qL*day/teo:0;
   let est=M.mode==="liq"?"Bomba llena":M.mode==="pound"?"Golpe de fluido":"Interferencia de gas";if(M.mode==="gas"&&qL<M.A*M.S*.02)est="Bloqueo por gas";
-  return{M,cy,qL,qIn,Sp,day,teo,ef,est};
+  // el pistón se mide desde su posición al arrancar; se corre para que la carrera empiece en 0 y se ve si toca la válvula fija
+  const tag=pmin<-M.sp+.02;
+  const prl=cy.map(c=>c.prl),pprl=Math.max(...prl),mprl=Math.min(...prl);
+  const nN=M.nE+1,umax=new Float64Array(nN).fill(-1e9);cy.forEach(c=>{for(let k=0;k<nN;k++)if(c.U[k]>umax[k])umax[k]=c.U[k]});
+  return{M,cy,qL,qIn,Sp,day,teo,ef,est,tag,pprl,mprl,pmin,pmax:pmin+Sp,umax};
 }
 
 /* ---------- configurador de la instalación de fondo ---------- */
@@ -1561,7 +1580,7 @@ function geom(cv,cm){
   const R=cm.M.R,W=cv.clientWidth,H=+cv.dataset.h,cas=CAS[$b("bCas").value],tb=CEN.TUB[R.tubK],pt=$b("cPt").value,bore=cm.M.pl*25.4;
   const kx=Math.max(.9,Math.min(2.6,(W-170)/cas[2])),Lpl=1.22,top=pt==="ia",rB=bore*kx/2,rBall=rB*.46,cageH=rBall*3.3,seatH=Math.max(3,rBall*.4),ex=2*(seatH+cageH)+14;
   // el barril tiene que alojar las dos válvulas, el espaciado, la carrera y el pistón: se ajusta la escala vertical
-  let ky=40,Lb=6.1;for(let k=0;k<4;k++){Lb=Math.max(6.1,cm.M.S+cm.M.sp+Lpl+.3+ex/ky);ky=(H-30)/(Lb+.35+1.0+2.2)}
+  let ky=40,Lb=6.1;for(let k=0;k<4;k++){Lb=Math.max(6.1,Math.max(cm.M.S,cm.Sp)+cm.M.sp+Lpl+.3+ex/ky);ky=(H-30)/(Lb+.35+1.0+2.2)}
   const zBt=top?Lb:-.35,zBb=top?0:-.35-Lb,z0=zBb-1.0,z1=Math.max(zBt,0)+2.2;ky=(H-30)/(z1-z0);
   return{W,H,kx,ky,z0,z1,cx:Math.round(W*.36),cas,tb,pt,bore,Lpl,Lb,zBt,zBb,top,rBall,cageH,seatH,yz:z=>15+(z-z0)*ky};
 }
@@ -1614,7 +1633,7 @@ function draw(t){
     const yb=yc-rBall*.62-lift*(cageH-rBall*2.1),gb=ctx.createRadialGradient(cx-rBall*.35,yb-rBall*.35,rBall*.1,cx,yb,rBall);gb.addColorStop(0,"#ffffff");gb.addColorStop(.6,"#c3ccd5");gb.addColorStop(1,"#6b7785");
     ctx.fillStyle=gb;ctx.beginPath();ctx.arc(cx,yb,rBall,0,7);ctx.fill()};
   // cámara: líquido abajo; arriba vacío (golpe de fluido) o gas
-  const ySVc=yz(zBt)-seatH,svTop=ySVc-cageH,yTVseatPx=svTop-(cm.M.sp+Math.max(0,c.p))*ky-seatH,yPlB=yTVseatPx-cageH,yPlT=yPlB-Lpl*ky;
+  const ySVc=yz(zBt)-seatH,svTop=ySVc-cageH,yTVseatPx=svTop-(cm.M.sp+Math.max(-cm.M.sp+.005,c.p))*ky-seatH,yPlB=yTVseatPx-cageH,yPlT=yPlB-Lpl*ky;
   const chT=yTVseatPx+seatH,chB=ySVc,frL=c.V>0?Math.min(1,c.VL/c.V):1;
   if(chB>chT){const hL=(chB-chT)*frL;ctx.fillStyle=card;ctx.fillRect(cx-rB,chT,rB*2,chB-chT);
     ctx.fillStyle=cm.M.mode==="gas"?gasC:voidC;ctx.fillRect(cx-rB,chT,rB*2,chB-chT-hL);
@@ -1673,20 +1692,21 @@ function card(t){
   const cv=$b("bCard"),cm=B.cm;if(!cv||!cm)return;const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=+cv.dataset.h;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+"px"}
   const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);const cd=C_('--card'),tx=C_('--text'),mut=C_('--muted'),ln=C_('--line'),br=C_('--brand');
-  ctx.fillStyle=cd;ctx.fillRect(0,0,W,H);const x0=58,x1=W-14,y0=H-38,y1=44,Fm=cm.M.Fo*LBF*1.15,Sm=cm.M.S,X=p=>x0+(x1-x0)*Math.max(0,p)/Sm,Y=f=>y0-(y0-y1)*f*LBF/Fm;
-  ctx.font="11px Carlito, Lato, sans-serif";ctx.textBaseline="middle";
-  const nice=v=>{const e=10**Math.floor(Math.log10(v)),m=v/e;return(m<=1.5?1:m<=3?2:m<=7?5:10)*e},fs=nice(Fm/4),ps=nice(Sm/4);
-  ctx.strokeStyle=ln;ctx.lineWidth=1;ctx.fillStyle=mut;
-  for(let f=0;f<=Fm+1e-6;f+=fs){const y=y0-(y0-y1)*f/Fm;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.textAlign="right";ctx.fillText(es(f),x0-5,y)}
-  for(let p=0;p<=Sm+1e-6;p+=ps){const x=X(p);ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.stroke();ctx.textAlign="center";ctx.fillText(es(p,ps<1?1:0),x,y0+12)}
-  ctx.fillStyle=tx;ctx.textAlign="center";ctx.fillText("Posición del pistón (m)",(x0+x1)/2,H-10);ctx.save();ctx.translate(12,(y0+y1)/2);ctx.rotate(-Math.PI/2);ctx.fillText("Carga de fluido sobre el pistón (lbf)",0,0);ctx.restore();
-  // referencia: bomba llena con la misma carrera efectiva
-  const Sp0=Math.max(0,cm.M.S-cm.M.d);ctx.setLineDash([5,4]);ctx.strokeStyle=mut;ctx.strokeRect(X(0),Y(cm.M.Fo),X(Sp0)-X(0),Y(0)-Y(cm.M.Fo));ctx.setLineDash([]);
-  // carta del ciclo
-  ctx.strokeStyle=br;ctx.lineWidth=2.2;ctx.beginPath();cm.cy.forEach((q,i)=>{const x=X(q.p),y=Y(q.F);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.stroke();
-  ctx.fillStyle=br;ctx.globalAlpha=.08;ctx.fill();ctx.globalAlpha=1;
-  const i=Math.min(cm.cy.length-1,Math.floor(t*cm.cy.length)),q=cm.cy[i];ctx.fillStyle=C_('--down');ctx.beginPath();ctx.arc(X(q.p),Y(q.F),5.5,0,7);ctx.fill();ctx.strokeStyle=cd;ctx.lineWidth=2;ctx.stroke();
-  ctx.fillStyle=tx;ctx.font="700 13px Carlito, Lato, sans-serif";ctx.textAlign="left";ctx.fillText("Carta dinamométrica de fondo",x0,13);ctx.font="11px Carlito, Lato, sans-serif";ctx.fillStyle=mut;ctx.textAlign="left";ctx.fillText("- - - bomba llena, misma carrera",x0,29);
+  ctx.fillStyle=cd;ctx.fillRect(0,0,W,H);ctx.textBaseline="middle";
+  const nice=v=>{const e=10**Math.floor(Math.log10(v)),m=v/e;return(m<=1.5?1:m<=3?2:m<=7?5:10)*e},i=Math.min(cm.cy.length-1,Math.floor(t*cm.cy.length)),hh=(H-8)/2;
+  const plot=(top,title,sub,xs,ys,xl,yl,col)=>{
+    const x0=58,x1=W-14,y0=top+hh-34,y1=top+38,ymin=Math.min(0,...ys),ymax=Math.max(...ys)*1.08||1,xmax=Math.max(...xs)||1,X=x=>x0+(x1-x0)*x/xmax,Y=y=>y0-(y0-y1)*(y-ymin)/(ymax-ymin);
+    ctx.font="11px Carlito, Lato, sans-serif";ctx.strokeStyle=ln;ctx.lineWidth=1;ctx.fillStyle=mut;const fs=nice((ymax-ymin)/4),ps=nice(xmax/4);
+    for(let f=Math.ceil(ymin/fs)*fs;f<=ymax+1e-6;f+=fs){const y=Y(f);ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.textAlign="right";ctx.fillText(es(f),x0-5,y)}
+    for(let p=0;p<=xmax+1e-6;p+=ps){const x=X(p);ctx.beginPath();ctx.moveTo(x,y0);ctx.lineTo(x,y1);ctx.stroke();ctx.textAlign="center";ctx.fillText(es(p,ps<1?1:0),x,y0+12)}
+    ctx.fillStyle=tx;ctx.textAlign="center";ctx.fillText(xl,(x0+x1)/2,y0+26);ctx.save();ctx.translate(12,(y0+y1)/2);ctx.rotate(-Math.PI/2);ctx.fillText(yl,0,0);ctx.restore();
+    ctx.strokeStyle=col;ctx.lineWidth=2.2;ctx.lineJoin="round";ctx.beginPath();xs.forEach((x,k)=>k?ctx.lineTo(X(x),Y(ys[k])):ctx.moveTo(X(x),Y(ys[k])));ctx.closePath();ctx.stroke();
+    ctx.fillStyle=col;ctx.globalAlpha=.08;ctx.fill();ctx.globalAlpha=1;
+    ctx.fillStyle=C_('--down');ctx.beginPath();ctx.arc(X(xs[i]),Y(ys[i]),5.5,0,7);ctx.fill();ctx.strokeStyle=cd;ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle=tx;ctx.font="700 13px Carlito, Lato, sans-serif";ctx.textAlign="left";ctx.fillText(title,x0,top+12);ctx.font="11px Carlito, Lato, sans-serif";ctx.fillStyle=mut;ctx.fillText(sub,x0,top+27)};
+  plot(0,"Carta de superficie","carga en el vástago pulido, como la mide un dinamómetro",cm.cy.map(c=>c.s),cm.cy.map(c=>c.prl*LBF),"Posición del vástago pulido (m)","Carga (lbf)",C_('--head'));
+  ctx.strokeStyle=ln;ctx.beginPath();ctx.moveTo(10,hh+4);ctx.lineTo(W-10,hh+4);ctx.stroke();
+  plot(hh+8,"Carta de fondo","carga de fluido sobre el pistón",cm.cy.map(c=>c.p-cm.pmin),cm.cy.map(c=>c.F*LBF),"Posición del pistón (m)","Carga (lbf)",br);
 }
 
 /* ---------- animación ---------- */
@@ -1700,9 +1720,19 @@ function hud(c){
   const up=c.th<=Math.PI,M=B.cm.M,Pk=v=>es(v/KGCM2,1)+" kg/cm²";
   $b("bHud").innerHTML=`<span class="${up?"on":""}">${up?"▲ Ascendente":"▼ Descendente"}</span><span class="${c.tv?"op":"cl"}">Viajera ${c.tv?"abierta":"cerrada"}</span><span class="${c.sv?"op":"cl"}">Fija ${c.sv?"abierta":"cerrada"}</span><span>Presión en la cámara ${Pk(c.P)}</span>`;
 }
+// reloj único: el esquema de la sarta y la bomba usan la misma fase
+function phase(ts){const per=60/B.cm.M.spm/B.slow;if(!B.clk)B.clk=ts;return((ts-B.clk)/1000%per)/per}
+function ensure(){if(!B.cm&&CEN.res())B.cm=compute();return B.cm}
+// desplazamiento de la sarta a la profundidad m para el esquema (0 = arriba de la carrera); en la bomba, el del pistón
+function tick(ts,m,atPump){
+  const cm=ensure();if(!cm)return null;const f=B.run||B.runC?phase(ts):0,n=cm.cy.length,c=cm.cy[Math.min(n-1,Math.floor(f*n))],cp=cm.cy[(Math.floor(f*n)-1+n)%n];
+  if(atPump)return{off:cm.pmax-c.p,dir:c.p>=cp.p?"up":"down",th:c.th};
+  const nE=cm.M.nE,x=Math.max(0,Math.min(nE,m/cm.M.L*nE)),k=Math.min(nE-1,Math.floor(x)),w=x-k,ui=U=>U[k]+(U[k+1]-U[k])*w;
+  return{off:ui(cm.umax)-ui(c.U),dir:ui(c.U)>=ui(cp.U)?"up":"down",th:c.th};
+}
 function frame(ts){
   if(!B.cm)return;const per=60/B.cm.M.spm/B.slow;if(!B.t0)B.t0=ts;const dtf=B.last?(ts-B.last)/1000:.016;B.last=ts;B.dtf=dtf;
-  const t=B.run?((ts-B.t0)/1000%per)/per:B.tStill||0,cy=B.cm.cy,n=cy.length,i=Math.min(n-1,Math.floor(t*n)),c=cy[i],cp=cy[(i-1+n)%n];
+  const t=B.run?phase(ts):B.tStill||0,cy=B.cm.cy,n=cy.length,i=Math.min(n-1,Math.floor(t*n)),c=cy[i],cp=cy[(i-1+n)%n];
   B.vp=(c.p-cp.p)/(per/n);
   // bolas: se levantan con el caudal y asientan rápido al cerrar
   const flow=(o,q)=>o?Math.min(1,.35+q/(B.cm.M.A*B.cm.M.S/n*2.2)):0,tS=flow(c.sv,c.qin),tT=flow(c.tv,c.qout);
@@ -1710,34 +1740,41 @@ function frame(ts){
   draw(t);card(t);dial(c);if(!B.hudT||ts-B.hudT>120){hud(c);B.hudT=ts}
   if(B.run)B.raf=requestAnimationFrame(frame);
 }
-function play(on){B.run=on;const b=$b("bRun");b.setAttribute("aria-pressed",String(on));b.textContent=on?"■ Detener":"▶ Bombear";cancelAnimationFrame(B.raf);B.t0=0;B.last=0;if(on)B.raf=requestAnimationFrame(frame);else{B.tStill=.25;B.balls={tv:0,sv:1};frame(performance.now())}}
+function play(on,fromC){
+  const was=B.run||B.runC;if(on&&!was)B.clk=0;if(!fromC&&CEN.setRun)CEN.setRun(on);
+  const b=$b("bRun");b.setAttribute("aria-pressed",String(on));b.textContent=on?"■ Detener":"▶ Bombear";cancelAnimationFrame(B.raf);B.last=0;
+  if(on&&!B.open){B.run=false;B.runC=true;return}
+  B.run=on;B.runC=false;if(on)B.raf=requestAnimationFrame(frame);else{B.tStill=.25;B.balls={tv:0,sv:1};if(B.open)frame(performance.now())}}
 
 /* ---------- resultados ---------- */
 function refresh(){
   if(!B.open||!CEN.res())return;B.cm=compute();const cm=B.cm;if(!cm)return;const M=cm.M;
   const Q=v=>es(v,v<10?2:1),m3=cm.qL*cm.day;
   $b("bK").innerHTML=[
-    ["Carrera en superficie",es(M.S,2)+" m"],["Carrera del pistón",es(cm.Sp,2)+" m",`estiramiento: varillas ${es(M.dr*100,1)} cm, tubing ${es(M.dt*100,1)} cm${M.anc?" (con ancla)":" (sin ancla)"}`],
+    ["Carrera en superficie",es(M.S,2)+" m"],["Carrera del pistón",es(cm.Sp,2)+" m",`resultado del estiramiento y la dinámica de la sarta; tubing ${M.anc?"anclado":"sin anclar"}`],
+    ["Carga en el vástago pulido",es(cm.pprl*LBF)+" lbf",`máxima; mínima ${es(cm.mprl*LBF)} lbf · varillas en el fluido ${es(M.Wrf*LBF)} lbf · roce contra el tubing hasta ${es(M.dragT*LBF)} lbf`],
     ["Carga de fluido sobre el pistón",es(M.Fo*LBF)+" lbf",`presión de descarga ${es(M.Pd/KGCM2,1)} kg/cm², de entrada ${es(M.Pi/KGCM2,1)} kg/cm²`],
     ["Caudal de líquido",Q(m3)+" m³/día",`desplazamiento teórico ${Q(cm.teo)} m³/día · eficiencia ${es(cm.ef*100)} %`],
     ["Estado de la bomba",cm.est,cm.est==="Golpe de fluido"?`llenado ${es(M.f*100)} %: el pistón baja con la viajera cerrada hasta golpear el líquido`:cm.est==="Bloqueo por gas"?"la viajera no llega a abrir: el gas se comprime y se expande sin desplazar líquido":cm.est==="Interferencia de gas"?"el gas se comprime antes de que abra la viajera":"la viajera abre apenas empieza la descendente"]
   ].map(([a,b,c])=>`<div class="k"><span>${a}</span><b${a==="Estado de la bomba"&&cm.est!=="Bomba llena"?' style="color:var(--down)"':""}>${b}</b>${c?`<small>${c}</small>`:""}</div>`).join("");
-  const w=[];if(M.S-M.d<=.05)w.push("El estiramiento de la sarta es igual o mayor que la carrera: el pistón casi no se mueve.");
+  const w=[];if(cm.Sp<=.05)w.push("El estiramiento de la sarta se come la carrera: el pistón casi no se mueve.");
+  if(cm.tag)w.push("Con este espaciado el pistón llega a la válvula fija al fondo de la carrera (golpe de bomba): aumente el espaciado.");
+  if(cm.mprl<0)w.push("La carga mínima en el vástago pulido es negativa: la sarta queda en compresión en la descendente.");
   if(M.Pi<M.Pd*.02&&M.mode==="gas")w.push("Con el nivel dinámico en la bomba y sin presión de casing, la presión de entrada es casi nula: cualquier gas libre bloquea la bomba. Cargue el nivel dinámico y la presión de casing.");
   $b("bW").textContent=w.join(" ");$b("bW").hidden=!w.length;
   stack();if(!B.run){B.tStill=B.tStill||.25;frame(performance.now())}
 }
-function open(){const p=$b("bPanel");B.open=true;p.hidden=false;bhaUI();refresh();p.scrollIntoView({behavior:"smooth",block:"start"})}
+function open(){const p=$b("bPanel");B.open=true;p.hidden=false;bhaUI();refresh();if(B.runC)play(true,true);p.scrollIntoView({behavior:"smooth",block:"start"})}
 function init(){
   $b("bRun").onclick=()=>play(!B.run);$b("bSlow").onchange=()=>{B.slow=+$b("bSlow").value};
-  ["bFill","bGas","bSp","bPc","bCas","bHd","bSv","bPf1","bPf2"].forEach(id=>$b(id).addEventListener("input",()=>{if(id==="bPc")CEN.calc();else refresh()}));
+  ["bFill","bGas","bSp","bNu","bPc","bCas","bHd","bSv","bPf1","bPf2"].forEach(id=>$b(id).addEventListener("input",()=>{if(id==="bPc")CEN.calc();else refresh()}));
   $b("bAdd").onclick=()=>{B.custom.push({n:"",z:""});bhaUI();const e=$b("bBha").querySelector(`.bhN[data-i="${B.custom.length-1}"]`);if(e)e.focus()};
-  $b("bClose").onclick=()=>{play(false);$b("bPanel").hidden=true;B.open=false};
+  $b("bClose").onclick=()=>{const r=B.run;B.open=false;$b("bPanel").hidden=true;if(r){cancelAnimationFrame(B.raf);B.run=false;B.runC=true}};
   window.addEventListener("resize",()=>{if(B.open&&!B.run)frame(performance.now())});
   const sync=()=>{const t=$b("cPt").value==="t";$b("bSvF").hidden=!t;$b("bHdF").hidden=t};$b("cPt").addEventListener("input",()=>{sync();if(B.open){bhaUI();refresh()}});sync();
 }
-window.onCenCalc=()=>{if(B.open){bhaUI();refresh()}};
-return{init,open,refresh,stop:()=>{if(B.run)play(false)},_:{cycle,stepChamber,params,compute,B}};
+window.onCenCalc=()=>{B.cm=null;if(B.open){bhaUI();refresh()}};
+return{init,open,refresh,tick,play,running:()=>B.run||B.runC,stop:()=>{if(B.run||B.runC)play(false)},_:{cycle,chamber,params,compute,B}};
 })();
 
 const TABS={pres:["pres","tbPres","#presentacion"],cen:["cen","tbCen","#practico"],eco:["eco","tbEco","#economico"]};
