@@ -595,6 +595,7 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
         <div class="cbar">
           <div class="seg" role="group" aria-label="Largo del tramo"><button data-win="30" aria-pressed="false">30 m</button><button data-win="60" aria-pressed="true">60 m</button><button data-win="120" aria-pressed="false">120 m</button></div>
           <button type="button" class="ej" id="cRun" aria-pressed="false">▶ Poner en marcha</button>
+          <button type="button" class="ej" id="cPumpV">Ver la bomba</button>
           <button type="button" class="ej" id="cVidaB" aria-pressed="false">⏱ Vida del pozo</button>
         </div>
         <div class="hscroll"><svg id="chD" viewBox="0 0 760 640" role="img" aria-label="Pozo, severidad de dog leg y carga lateral por varilla" style="cursor:pointer"></svg></div>
@@ -607,7 +608,7 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
           <span><i style="background:var(--gain);height:3px"></i>Capacidad de los centralizadores</span>
         </div>
       </div>
-      <p class="note">Cálculo: trayectoria por mínima curvatura y carga lateral con el modelo de sarta flexible (soft-string), en tramos del largo de una varilla. La sarta, en tensión, toma el camino más corto que le permite la holgura con el tubing: las ondulaciones más chicas que esa holgura no generan contacto. La holgura surge del diámetro interior del tubing, del cuerpo de la varilla y de las cuplas (API 11B); la carga se evalúa en varias posiciones de la carrera y se toma la mayor. Con «No considerar», la sarta sigue el eje del tubing (soft-string clásico). Tensión en carrera ascendente: si se ingresa la carga máxima en la barra pulida (dinamómetro), se parte de ese valor en superficie; si no, se usa la carga estática (peso de la sarta en el fluido más la carga de fluido sobre el pistón, con la columna entre el nivel dinámico y la bomba; sin nivel, se toma en la bomba, que es el caso más cargado). No incluye la ecuación de onda, la fricción ni el pandeo de la sarta en la carrera descendente. El survey se toma como el eje del tubing: si se midió en casing, el tubing puede no copiarlo. Criterio de referencia: 50 lbf de carga lateral por centralizador y carga por varilla menor a 200 lbf (Hein y Rowlan, Southwestern Petroleum Short Course, 2019). Una varilla sin centralizadores se considera protegida si su carga no supera la admisible por centralizador.</p>
+      <p class="note">Cálculo: trayectoria por mínima curvatura y carga lateral con el modelo de sarta flexible (soft-string), en tramos del largo de una varilla. La sarta, en tensión, toma el camino más corto que le permite la holgura con el tubing: las ondulaciones más chicas que esa holgura no generan contacto. La holgura surge del diámetro interior del tubing, del cuerpo de la varilla y de las cuplas (API 11B); la carga se evalúa en varias posiciones de la carrera y se toma la mayor. Con «No considerar», la sarta sigue el eje del tubing (soft-string clásico). Tensión en carrera ascendente: si se ingresa la carga máxima en la barra pulida (dinamómetro), se parte de ese valor en superficie; si no, se usa la carga estática (peso de la sarta en el fluido más la carga de fluido sobre el pistón, con la columna entre el nivel dinámico y la bomba; sin nivel, se toma en la bomba, que es el caso más cargado). No incluye la ecuación de onda, la fricción ni el pandeo de la sarta en la carrera descendente. El survey se toma como el eje del tubing: si se midió en casing, el tubing puede no copiarlo. Criterio de referencia: 50 lbf de carga lateral por centralizador y carga por varilla menor a 200 lbf (Hein y Rowlan, Southwestern Petroleum Short Course, 2019). Una varilla sin centralizadores se considera protegida si su carga no supera la admisible por centralizador. En el esquema, la bomba se dibuja con el niple de asiento a la profundidad de bomba (anclaje inferior en la insertable) y el pistón recorre la carrera indicada; los diámetros de pistón máximos por tubing son orientativos (API 11AX).</p>
       <div class="panel" id="cVida" hidden>
         <h3><span class="badge">E</span>Vida del pozo: días entre fallas</h3>
         <p class="idea" id="vIdea"></p>
@@ -642,6 +643,7 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
         <div class="field"><label for="cRl">Largo de varilla<small>m (25 ft = 7,62 m)</small></label><input id="cRl" type="number" min="1" step="0.01" value="7.62"></div>
         <div class="field" style="grid-template-columns:1fr 110px"><label for="cTub">Tubing</label><select id="cTub"><option value="2.375">2 3/8″</option><option value="2.875" selected>2 7/8″</option><option value="3.5">3 1/2″</option></select></div>
         <div class="field" style="grid-template-columns:1fr 150px"><label for="cMod">Holgura con el tubing<small>Juego entre la sarta y el tubing</small></label><select id="cMod"><option value="h" selected>Considerar</option><option value="s">No considerar</option></select></div>
+        <div class="field" style="grid-template-columns:1fr 190px"><label for="cPt">Tipo de bomba</label><select id="cPt"><option value="i" selected>Insertable, anclaje inferior</option><option value="t">De tubing</option></select></div>
         <div class="field" style="grid-template-columns:1fr 110px"><label for="cPl">Diámetro de pistón</label><select id="cPl"><option value="1.25">1 1/4″</option><option value="1.5">1 1/2″</option><option value="1.75" selected>1 3/4″</option><option value="2">2″</option><option value="2.25">2 1/4″</option><option value="2.5">2 1/2″</option><option value="2.75">2 3/4″</option></select></div>
         <div class="field"><label for="cSg">Gravedad específica del fluido<small>Agua = 1,00</small></label><input id="cSg" type="number" min="0.6" max="1.3" step="0.01" value="1.00"></div>
         <div class="field"><label for="cPprl">Carga máxima en barra pulida<small>lbf, del dinamómetro (opcional)</small></label><input id="cPprl" type="number" min="0" step="100" value="" placeholder="estática"></div>
@@ -940,6 +942,8 @@ const D2R=Math.PI/180,LBF=0.2248089,DS=0.5,G0=9.80665;
 // [nombre, peso en aire lb/ft, diámetro pulg, OD de cupla full size mm, OD de cupla slim hole mm, tubing mínimo full size pulg, tubing mínimo slim hole pulg] (API 11B)
 const ROD={"1":["1″",2.904,1,55.6,50.8,3.5,2.875],"0.875":["7/8″",2.224,.875,46.0,41.3,2.875,2.375],"0.75":["3/4″",1.634,.75,41.3,38.1,2.375,2.0625],"0.625":["5/8″",1.135,.625,38.1,31.8,2.0625,1.9],"sb15":["Barra de peso 1 1/2″",6.01,1.5,38.1,38.1,2.375,2.375]};
 // tubing: [nombre, diámetro interior mm, diámetro exterior mm]
+// bombas: [nombre, máximo diámetro de pistón orientativo por tubing (API 11AX)]
+const PUMP={i:["Insertable, anclaje inferior",{"2.375":1.5,"2.875":2,"3.5":2.5}],t:["De tubing",{"2.375":1.75,"2.875":2.25,"3.5":2.75}]};
 const TUB={"2.375":["2 3/8″",50.7,60.3],"2.875":["2 7/8″",62.0,73.0],"3.5":["3 1/2″",76.0,88.9]};
 const cplOf=(d,t)=>{const r=ROD[d];return +t>=r[5]?[r[3],"full size"]:+t>=r[6]?[r[4],"slim hole"]:[r[4],null]};
 const LIB=(typeof CEN_LIB!=="undefined")?CEN_LIB:{};
@@ -1089,10 +1093,20 @@ function srcNote(){
 function taperUI(){
   const box=$c("cTaper"),L=Math.max(50,nm("cPump",1500)),n=S.taper.length;let used=0;
   box.innerHTML=S.taper.map((t,i)=>{const last=i===n-1,len=last?Math.max(0,L-used):(+t.L||0);if(!last)used+=len;
-    return `<div class="tp"><select data-i="${i}" class="tpD" aria-label="Diámetro del tramo ${i+1}">${Object.entries(ROD).map(([k,v])=>`<option value="${k}"${k===t.d?" selected":""}>${v[0]}</option>`).join("")}</select><input data-i="${i}" class="tpL" type="number" min="0" step="10" aria-label="Largo del tramo ${i+1} en m" ${last?`disabled value="${Math.round(len)}" title="Completa hasta la bomba"`:`value="${t.L}"`}><span>m</span>${n>1?`<button type="button" data-i="${i}" class="tpX" aria-label="Quitar tramo ${i+1}">×</button>`:"<i></i>"}</div>`}).join("");
-  box.querySelectorAll(".tpD").forEach(e=>e.onchange=()=>{S.taper[+e.dataset.i].d=e.value;S.K=null;calc(true)});
-  box.querySelectorAll(".tpL").forEach(e=>e.oninput=()=>{S.taper[+e.dataset.i].L=e.value;S.K=null;const v=e.value;taperUI();calc(true);const n2=$c("cTaper").querySelector(`.tpL[data-i="${e.dataset.i}"]`);if(n2){n2.focus();n2.value=v}});
+    return `<div class="tp"><select data-i="${i}" class="tpD" aria-label="Diámetro del tramo ${i+1}">${Object.entries(ROD).map(([k,v])=>`<option value="${k}"${k===t.d?" selected":""}>${v[0]}</option>`).join("")}</select><input data-i="${i}" class="tpL" type="number" inputmode="numeric" min="0" step="10" aria-label="Largo del tramo ${i+1} en m" ${last?`disabled title="El último tramo completa hasta la bomba"`:`value="${t.L}"`}><span class="u">m</span>${n>1?`<button type="button" class="tpX" data-i="${i}" aria-label="Quitar tramo ${i+1}">✕</button>`:""}</div>`}).join("")+`<p class="note tpN" id="cTpN"></p>`;
+  box.querySelectorAll(".tpD").forEach(e=>e.onchange=()=>{S.taper[+e.dataset.i].d=e.value;S.K=null;taperSum();calc(true)});
+  // al escribir solo se actualiza el estado y el resto hasta la bomba: el campo no se vuelve a dibujar, así se puede editar
+  box.querySelectorAll(".tpL").forEach(e=>{e.oninput=()=>{S.taper[+e.dataset.i].L=e.value;taperSum()};e.onchange=()=>{S.K=null;calc(true)}});
   box.querySelectorAll(".tpX").forEach(e=>e.onclick=()=>{S.taper.splice(+e.dataset.i,1);S.K=null;taperUI();calc(true)});
+  taperSum();
+}
+// largo del último tramo (resto hasta la bomba) y avisos de la sarta combinada
+function taperSum(){
+  const L=Math.max(50,nm("cPump",1500)),n=S.taper.length,used=S.taper.slice(0,-1).reduce((a,t)=>a+(+t.L||0),0),rest=L-used,el=$c("cTaper").querySelector(`.tpL[data-i="${n-1}"]`),nt=$c("cTpN");
+  if(el)el.value=Math.max(0,Math.round(rest));
+  const ms=[];if(n>1&&rest<=0)ms.push(`Los tramos de arriba suman ${es(used)} m y la bomba está a ${es(L)} m: el último tramo queda sin largo. Acorte algún tramo.`);
+  for(let i=1;i<n;i++){const a=S.taper[i-1].d,b=S.taper[i].d;if(a!=="sb15"&&b!=="sb15"&&ROD[b][2]>ROD[a][2])ms.push(`El tramo ${i+1} (${ROD[b][0]}) es más grueso que el de arriba (${ROD[a][0]}): la sarta combinada suele ir de mayor a menor diámetro.`)}
+  if(nt){nt.textContent=ms.join(" ");nt.hidden=!ms.length}
 }
 function secAtFn(L){const cuts=[];let acc=0;S.taper.forEach((t,i)=>{acc=i===S.taper.length-1?L:Math.min(L,acc+(+t.L||0));cuts.push([acc,t.d])});return m=>{for(const [c,d] of cuts)if(m<=c+1e-9)return d;return cuts[cuts.length-1][1]}}
 
@@ -1117,6 +1131,7 @@ function calc(keepTaper){
   const ws=[];if(S.ref===S.des)ws.push("la referencia y el survey de diseño son el mismo: elija otro survey para diseñar o la referencia remuestreada");
   if(L>lastR+1)ws.push(`la profundidad de bomba supera el último dato de la referencia (${es(lastR)} m)`);if(L>lastD+30)ws.push(`supera el último dato del survey de diseño (${es(lastD)} m)`);
   secs.forEach(d=>{if(cplOf(d,tubK)[1]===null)ws.push(`las cuplas de ${ROD[d][0]} no entran en un tubing de ${tub[0]}`)});
+  {const pt=$c("cPt").value,pl=nm("cPl",1.75),mxp=PUMP[pt][1][tubK];if(pl>mxp+1e-9)ws.push(`un pistón de ${es(pl,2)}″ supera lo habitual para una bomba ${PUMP[pt][0].split(",")[0].toLowerCase()} en tubing de ${tub[0]} (hasta ${es(mxp,2)}″, orientativo)`)}
   const GG=grid(ref.sv,L),GM=grid(desS.sv,L),tvd=GG.P[GG.n-1][2],nd=nm("cNd",0),ndT=nd>0&&nd<L?GG.P[Math.min(GG.n-1,Math.round(nd/DS))][2]:0,Fp=sg*1000*G0*(nd>0&&nd<L?tvd-ndT:tvd)*Ap,par={L,Lr,wAt,secAt,Fp,pprl,offs},rg=rodsS(GG,par,clrAt),rm=rodsS(GM,par,clrAt);
   if(rg.comp!==null)ws.push(`con la carga en barra pulida ingresada, la sarta queda en compresión desde ${es(rg.comp)} m: ese tramo se calcula con tensión nula`);
   warn.hidden=!ws.length;warn.textContent=ws.length?"Atención: "+ws.join("; ")+".":"";
@@ -1162,6 +1177,8 @@ function draw(){
   const pathO=(rr,c,wd)=>{let p="";rr.forEach((r,i)=>{p+=(i?"L":"M")+xo(r.dls).toFixed(1)+" "+yO(r.top).toFixed(1)+"V"+yO(r.bot).toFixed(1)});return`<path d="${p}" fill="none" stroke="${c}" stroke-width="${wd}"/>`};
   s+=pathO(rm.rods,C_('--now'),1.6)+pathO(rg.rods,C_('--brand'),1.2);
   rg.rods.forEach((r,i)=>{if(bad[i])s+=`<rect x="${ox1+3}" y="${yO(r.top)}" width="6" height="${Math.max(1.5,yO(r.bot)-yO(r.top))}" fill="${C_('--down')}"/>`});
+  {let acc=0;S.taper.forEach((t,i)=>{const top=acc;acc=i===S.taper.length-1?L:Math.min(L,acc+(+t.L||0));if(S.taper.length>1){if(i>0)s+=`<line x1="${ox0}" x2="${ox1}" y1="${yO(top)}" y2="${yO(top)}" stroke="${C_('--text')}" stroke-dasharray="3 2" stroke-width="1"/>`;if(yO(acc)-yO(top)>13)s+=`<text x="${ox1-3}" y="${yO(top)+11}" text-anchor="end" font-size="9.5" fill="${C_('--text')}">${ROD[t.d][0].replace("Barra de peso ","BP ")}</text>`}})}
+  s+=`<path d="M${ox1+2} ${yO(L)-1}h10l-5 -7z" fill="${C_('--text')}"/>`;
   s+=`<rect x="${ox0-2}" y="${yO(w0)}" width="${ox1-ox0+14}" height="${Math.max(3,yO(w1)-yO(w0))}" fill="${C_('--brand')}" fill-opacity=".12" stroke="${C_('--brand')}" stroke-width="1.5"/>`;
   s+=`<text transform="translate(12 ${(T0+B)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="${C_('--text')}">Profundidad medida (m)</text>`;
   s+=`<text x="${ox0}" y="${B+14}" font-size="10.5" fill="${mut}">DLS 0–${es(dmax)} °/30 m</text>`;
@@ -1182,7 +1199,17 @@ function draw(){
   // pared del tubing: banda entre el diámetro interior y el exterior, medida en horizontal como la sarta
   const band=(a,b,c)=>{let p="",q="";for(let k=k0;k<=k1;k++){const y=yW(k*DS).toFixed(1);p+=(k===k0?"M":"L")+(xs(k)+a).toFixed(1)+" "+y;q="L"+(xs(k)+b).toFixed(1)+" "+y+q}return`<path d="${p}${q}Z" fill="${c}"/>`};
   const Ro=Math.max(Rto,Rti+2.5);
-  s+=wall(-Rc,mut,3)+wall(Rc,mut,3)+band(-Ro,-Rti,C_('--text'))+band(Rti,Ro,C_('--text'))+`<g id="rodG"></g></g>`;
+  s+=wall(-Rc,mut,3)+wall(Rc,mut,3)+band(-Ro,-Rti,C_('--text'))+band(Rti,Ro,C_('--text'));
+  // bomba: ocupa los últimos metros sobre la profundidad de bomba (niple de asiento y válvula fija abajo)
+  const pt=$c("cPt").value,bore=nm("cPl",1.75)*25.4,Lpl=1.22,Lb=Math.max(6.1,stk+Lpl+.6),pT=Math.max(0,L-Lb),card=C_('--card'),stl="#7D8896",dk="#4A5563";
+  const bandK=(m0,m1,a,b,c)=>{const ka=Math.max(e0,Math.round(m0/DS)),kb=Math.min(e1,Math.round(m1/DS));if(kb<=ka)return"";let p="",q="";for(let k=ka;k<=kb;k++){const y=yW(k*DS).toFixed(1);p+=(k===ka?"M":"L")+(xs(k)+a).toFixed(1)+" "+y;q="L"+(xs(k)+b).toFixed(1)+" "+y+q}return`<path d="${p}${q}Z" fill="${c}"/>`};
+  const P={pT,Lb,Lpl,bore,pt,L};
+  if(w1>pT-2){const rb=bore/2*PXMM,kL=Math.min(e1,Math.round(L/DS));
+    if(pt==="t"){const ro=Math.max(rb+5,Ro);s+=bandK(pT,L,-Ro-1,-Rti+1,card)+bandK(pT,L,Rti-1,Ro+1,card)+bandK(pT,L,-ro,-rb,stl)+bandK(pT,L,rb,ro,stl)+bandK(L-.35,L,-Rti,-rb*.62,dk)+bandK(L-.35,L,rb*.62,Rti,dk)}
+    else{const ro=Math.min(Rti-1.5,rb+5);s+=bandK(pT,L,-ro,-rb,stl)+bandK(pT,L,rb,ro,stl)+bandK(L-.35,L,-Rti,-rb*.62,dk)+bandK(L-.35,L,rb*.62,Rti,dk)}
+    const lbl=`Bomba ${pt==="t"?"de tubing":"insertable"} ${({"1.25":"1 1/4","1.5":"1 1/2","1.75":"1 3/4","2":"2","2.25":"2 1/4","2.5":"2 1/2","2.75":"2 3/4"})[String(nm("cPl",1.75))]||nm("cPl",1.75)}″`,lx=cx+(Ro+Rc)/2+3.5,ly=Math.min(B-4,yW(L));
+    s+=`<text transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(-90)" font-size="10" font-weight="700" fill="${C_('--text')}">${lbl}</text>`}
+  s+=`<g id="rodG"></g></g>`;
   s+=`<text x="${cx}" y="${T0-4}" text-anchor="middle" font-size="10.5"><tspan fill="${mut}">casing</tspan><tspan fill="${mut}"> · </tspan><tspan fill="${C_('--text')}">tubing</tspan><tspan fill="${mut}"> · </tspan><tspan fill="${C_('--brand')}">varilla</tspan><tspan fill="${mut}"> · </tspan><tspan fill="#7D8896">cupla</tspan><tspan fill="${mut}"> · </tspan><tspan fill="${C_('--gain')}">centralizador</tspan></text>`;
   const exL=sA*1000/(H/(w1-w0));
   s+=`<text x="${cx}" y="${B+14}" text-anchor="middle" font-size="10.5" fill="${mut}">Escala lateral ×${es(exL,exL<10?1:0)}</text>`;
@@ -1200,10 +1227,10 @@ function draw(){
   s+=pathW(rg.rods.map((r,i)=>({...r,c:cap(g[i],F)})),r=>xl(r.c),C_('--gain'),2.4);
   s+=`<g id="hovD"></g>`;
   $c("chD").innerHTML=s;
-  V={w0,w1,yW,yO,ox0,ox1,lx0,ax,W,B,T0,k0,k1,e0,e1,xs,dv,PXMM,Rti,stk,H};rodsAt(0);
+  V={w0,w1,yW,yO,ox0,ox1,lx0,ax,W,B,T0,k0,k1,e0,e1,xs,dv,PXMM,Rti,stk,H,P,cx};rodsAt(0);
 }
 // sarta en el esquema desplazada "off" m (positivo = hacia abajo): cuerda tensa dentro del tubing, en el plano del dibujo
-function rodsAt(off){
+function rodsAt(off,dir){
   if(!R||!V)return;const {g,bad,rg,Lr,tubK}=R,{w0,w1,yW,xs,e0,e1,dv,PXMM,Rti,H}=V,ID=R.tub[1],nr=rg.rods.length,n=e1-e0+1,card=C_('--card'),gn=C_('--gain');
   const XEp=q=>dv[0]*rg.XE[0][q]+dv[1]*rg.XE[1][q],lo=new Float64Array(n),hi=new Float64Array(n),cl=new Float64Array(n),ri=new Int32Array(n),kd=new Uint8Array(n);
   // qué hay en cada nodo con la sarta desplazada: 0 cuerpo, 1 cupla, 2 centralizador
@@ -1216,8 +1243,8 @@ function rodsAt(off){
   const y=taut(lo,hi,pin(e0),pin(e1)),u=new Float64Array(n),xr=new Float64Array(n);for(let j=0;j<n;j++){u[j]=y[j]-XEp(j+e0);xr[j]=xs(j+e0)+u[j]*1000*PXMM}
   const yq=j=>yW((j+e0)*DS),near=m=>Math.max(0,Math.min(n-1,Math.round(m/DS)-e0));
   let sR="",sC="",sG="",sS="";
-  const mA=e0*DS,mB=e1*DS,xAt=m=>{const f=Math.max(0,Math.min(n-1,m/DS-e0)),j=Math.min(n-2,Math.floor(f));return xr[j]+(xr[j+1]-xr[j])*(f-j)};
-  for(let i=Math.max(0,Math.floor((mA-off)/Lr));i<nr&&i*Lr+off<mB;i++){const r=rg.rods[i],top=Math.max(mA,r.top+off),bot=Math.min(mB,r.bot+off);if(bot<=top||yW(top)>V.B+20||yW(bot)<V.T0-20)continue;
+  const P=V.P,plT=P.pT+.3+off,mA=e0*DS,mB=Math.min(e1*DS,plT),xAt=m=>{const f=Math.max(0,Math.min(n-1,m/DS-e0)),j=Math.min(n-2,Math.floor(f));return xr[j]+(xr[j+1]-xr[j])*(f-j)};
+  for(let i=Math.max(0,Math.floor((mA-off)/Lr));i<nr&&i*Lr+off<mB;i++){const r=rg.rods[i],top=Math.max(mA,r.top+off),bot=Math.min(mB,(i===nr-1?1e9:r.bot)+off);if(bot<=top||yW(top)>V.B+20||yW(bot)<V.T0-20)continue;
     const dd=ROD[r.sec],wR=dd[2]*25.4*PXMM,col=bad[i]?C_('--down'):C_('--brand');
     // la varilla se dibuja con su ancho medido en horizontal, igual que las paredes del tubing
     const pts=[[xAt(top),yW(top)]];for(let q=Math.floor(top/DS)+1;q*DS<bot;q++)pts.push([xr[q-e0],yW(q*DS)]);pts.push([xAt(bot),yW(bot)]);
@@ -1231,11 +1258,22 @@ function rodsAt(off){
         sG+=`<path d="M${(x-rr).toFixed(1)} ${(yy-a).toFixed(1)}H${(x+rr).toFixed(1)}L${(x+wG).toFixed(1)} ${(yy-b).toFixed(1)}V${(yy+b).toFixed(1)}L${(x+rr).toFixed(1)} ${(yy+a).toFixed(1)}H${(x-rr).toFixed(1)}L${(x-wG).toFixed(1)} ${(yy+b).toFixed(1)}V${(yy-b).toFixed(1)}Z" fill="${gn}" stroke="${card}" stroke-width="1" stroke-linejoin="round"/>`;
         if(h>=9)sG+=`<path d="M${(x-wG*.52).toFixed(1)} ${(yy-a*.42).toFixed(1)}V${(yy+a*.42).toFixed(1)}M${(x+wG*.52).toFixed(1)} ${(yy-a*.42).toFixed(1)}V${(yy+a*.42).toFixed(1)}" stroke="${card}" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>`}}}
   // contacto sin proteger: donde la sarta toca la pared del tubing en varillas con carga por encima de lo admisible
-  let run=0;for(let j=0;j<n;j++){const i=ri[j],t=i>=0&&i<nr&&bad[i]&&kd[j]!==2&&Math.abs(u[j])>=cl[j]-3e-4;if(t){if(run%3===0)sS+=`<circle cx="${(xs(j+e0)+(u[j]>0?Rti:-Rti)).toFixed(1)}" cy="${yq(j).toFixed(1)}" r="3.4" fill="${C_('--down')}" stroke="${card}" stroke-width=".8" class="spark"/>`;run++}else run=0}
-  const el=$c("rodG");if(el)el.innerHTML=sR+sC+sG+sS;
+  let run=0;for(let j=0;j<n;j++){const i=ri[j],t=(j+e0)*DS<=mB&&i>=0&&i<nr&&bad[i]&&kd[j]!==2&&Math.abs(u[j])>=cl[j]-3e-4;if(t){if(run%3===0)sS+=`<circle cx="${(xs(j+e0)+(u[j]>0?Rti:-Rti)).toFixed(1)}" cy="${yq(j).toFixed(1)}" r="3.4" fill="${C_('--down')}" stroke="${card}" stroke-width=".8" class="spark"/>`;run++}else run=0}
+  // cambio de diámetro entre tramos (reducción)
+  for(let i=1;i<nr;i++){const a=rg.rods[i-1].sec,b=rg.rods[i].sec;if(a===b)continue;const m=rg.rods[i].top+off;if(m<mA||m>mB)continue;const yy=yW(m),x=xAt(m),t=`${ROD[a][0].replace("Barra de peso ","BP ")} → ${ROD[b][0].replace("Barra de peso ","BP ")}`;
+    const tw=t.length*5.4+10,tx=Math.min(V.cx+60-tw,x+12);sC+=`<rect x="${tx.toFixed(1)}" y="${(yy-8).toFixed(1)}" width="${tw.toFixed(1)}" height="15" rx="4" fill="${card}" stroke="${C_('--line')}" opacity=".95"/><text x="${(tx+tw/2).toFixed(1)}" y="${(yy+3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${C_('--text')}">${t}</text>`}
+  // pistón con válvula viajera; válvula fija en el fondo. Carrera ascendente: viajera cerrada, fija abierta; descendente, al revés
+  let sP="";if(plT<e1*DS&&P.L<=e1*DS+1){const rb=P.bore/2*PXMM,mid=plT+P.Lpl/2,x=V.xs(Math.round(mid/DS)),y0=yW(plT),y1=yW(plT+P.Lpl),rB=Math.max(2.5,rb*.4),ball="#C9D3DE";
+    sP+=`<rect x="${(x-rb+.8).toFixed(1)}" y="${y0.toFixed(1)}" width="${(2*rb-1.6).toFixed(1)}" height="${(y1-y0).toFixed(1)}" rx="1.5" fill="#A7B1BC" stroke="#4A5563" stroke-width="1.2"/>`;
+    for(let q=1;q<4;q++){const yy=y0+(y1-y0)*q/4.5;sP+=`<path d="M${(x-rb+2).toFixed(1)} ${yy.toFixed(1)}h${(2*rb-4).toFixed(1)}" stroke="#4A5563" stroke-width=".8" opacity=".7"/>`}
+    const tv=dir==="down"?-rB*1.1:0,sv=dir==="up"?-rB*1.3:0,ySV=yW(P.L-.3);
+    sP+=`<circle cx="${x.toFixed(1)}" cy="${(y1-rB-1+tv).toFixed(1)}" r="${rB.toFixed(1)}" fill="${ball}" stroke="#4A5563" stroke-width="1"/>`;
+    const xS=V.xs(Math.round((P.L-.3)/DS));sP+=`<circle cx="${xS.toFixed(1)}" cy="${(ySV-rB+sv).toFixed(1)}" r="${rB.toFixed(1)}" fill="${ball}" stroke="#4A5563" stroke-width="1"/>`;
+    if(dir==="up")sP+=`<path d="M${xS.toFixed(1)} ${(ySV+12).toFixed(1)}v-8m-3.5 3.5l3.5-3.5 3.5 3.5" fill="none" stroke="${C_('--brand')}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`}
+  const el=$c("rodG");if(el)el.innerHTML=sR+sC+sG+sS+sP;
 }
 let raf=0,t0=0;
-function loop(ts){if(!S.run)return;if(!t0)t0=ts;const per=60/Math.max(1,nm("cSpm",6)),ph=((ts-t0)/1000%per)/per,off=V?V.stk/2*(1-Math.cos(2*Math.PI*ph)):0;rodsAt(off);const sp=Math.abs(Math.sin(2*Math.PI*ph));document.querySelectorAll("#rodG .spark").forEach(c=>c.setAttribute("opacity",(.25+.75*sp).toFixed(2)));raf=requestAnimationFrame(loop)}
+function loop(ts){if(!S.run)return;if(!t0)t0=ts;const per=60/Math.max(1,nm("cSpm",6)),ph=((ts-t0)/1000%per)/per,off=V?V.stk/2*(1-Math.cos(2*Math.PI*ph)):0;rodsAt(off,Math.sin(2*Math.PI*ph)>=0?"down":"up");const sp=Math.abs(Math.sin(2*Math.PI*ph));document.querySelectorAll("#rodG .spark").forEach(c=>c.setAttribute("opacity",(.25+.75*sp).toFixed(2)));raf=requestAnimationFrame(loop)}
 function startRun(){if(!R)return;S.run=true;t0=0;const b=$c("cRun");b.setAttribute("aria-pressed","true");b.textContent="■ Detener";raf=requestAnimationFrame(loop)}
 function stopRun(){if(!S.run)return;S.run=false;cancelAnimationFrame(raf);const b=$c("cRun");b.setAttribute("aria-pressed","false");b.textContent="▶ Poner en marcha";rodsAt(0)}
 const redraw=()=>{const was=S.run;stopRun();draw();if(was)startRun()};
@@ -1319,7 +1357,7 @@ function init(){
     S.K=null;taperUI();calc(true)};
   $c("cK").oninput=()=>{const v=parseFloat($c("cK").value);S.K=isFinite(v)&&v>=0?Math.round(v):0;S.lastAuto=null;calc(true)};
   $c("cKr").oninput=()=>{S.K=+$c("cKr").value;S.lastAuto=null;calc(true)};
-  ["cRl","cPl","cSg","cF","cMax","cPprl","cTub","cMod","cNd"].forEach(id=>$c(id).addEventListener("input",()=>{S.K=null;calc(true)}));
+  ["cRl","cPl","cSg","cF","cMax","cPprl","cTub","cMod","cNd","cPt"].forEach(id=>$c(id).addEventListener("input",()=>{S.K=null;calc(true)}));
   $c("cPump").addEventListener("input",()=>{S.K=null;calc()});
   $c("cDist").addEventListener("input",()=>calc(true));
   $c("cStk").addEventListener("input",()=>{S.K=null;calc(true)});$c("cSpm").addEventListener("input",redraw);
@@ -1327,6 +1365,7 @@ function init(){
   $c("cCsv").onclick=csv;
   $c("cVidaB").onclick=vidaToggle;$c("vPlay").onclick=vidaPlay;$c("vF").addEventListener("input",vidaPlay);
   $c("vEco").onclick=()=>{const t=document.getElementById("t2");if(!t||!VD)return;t.value=isFinite(VD.lifeB)?Math.round(VD.lifeB):365;const t1=document.getElementById("t1");if(t1&&!(parseFloat(t1.value)>0))t1.value=VD.t1.v;t.dispatchEvent(new Event("input",{bubbles:true}));if(typeof setTab==="function")setTab("eco");else{const b=document.querySelector('[data-tab="eco"],#tabEco');if(b)b.click()}};
+  $c("cPumpV").onclick=()=>{if(!R)return;S.wc=R.L;redraw()};
   document.querySelectorAll("button[data-win]").forEach(b=>b.onclick=()=>{S.win=+b.dataset.win;document.querySelectorAll("button[data-win]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));redraw()});
   const el=$c("chD");el.addEventListener("pointermove",hov);el.addEventListener("pointerdown",hov);el.addEventListener("pointerleave",()=>{const h=$c("hovD");if(h)h.innerHTML=""});
 }
