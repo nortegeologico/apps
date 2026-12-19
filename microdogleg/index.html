@@ -71,7 +71,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .prop h3{margin:0;font-size:20px;color:var(--head)}
 .prop .idea{margin:2px 0 8px;font-size:14px}
 .badge{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:14px;margin-right:8px;vertical-align:2px}
-svg{display:block;width:100%;height:auto;touch-action:pan-y}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:4px;align-items:center}
 .legend i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:5px}
 .chk{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:14px;margin:2px 0 8px;cursor:pointer}
@@ -111,7 +111,7 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
 #cKr{margin:2px 0 0}
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}@media(max-width:780px){.bgrid{grid-template-columns:1fr}}
 .bgrid canvas{display:block;width:100%;border:1px solid var(--line);border-radius:10px}
-.bhrow{display:flex;align-items:center;gap:10px;margin:0 0 10px}.bhrow .bhud{margin:0}.bdial{width:58px;height:72px;flex:none}.bfase{flex-basis:100%;font-size:13px;line-height:1.4;color:var(--text);margin-top:4px}.bfill{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.bfill em{font-style:normal}.bbar{flex:1;height:9px;border-radius:5px;background:var(--line);overflow:hidden;max-width:260px}.bbar div{height:100%;background:#3E8FD6}.bfill b{color:var(--text);min-width:44px}.bhud{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.bhud span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text);font-variant-numeric:tabular-nums}.bhud .on{border-color:var(--brand);color:var(--brand);font-weight:700}.bhud .op{border-color:var(--gain);color:var(--gain);font-weight:700}.bhud .cl{color:var(--muted)}
+.bhrow{display:flex;align-items:center;gap:10px;margin:0 0 10px}.bhrow .bhud{margin:0}.bdial{width:58px;height:72px;flex:none}.bfase{flex-basis:100%;font-size:13px;line-height:1.4;color:var(--text);margin-top:4px}.bfill{flex-basis:100%;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.bfill em{font-style:normal}.bfase .bnote{display:block;color:var(--muted);font-size:12px;border:0;padding:0;background:none;margin-top:2px}.bbar{flex:1;height:9px;border-radius:5px;background:var(--line);overflow:hidden;max-width:260px}.bbar div{height:100%;background:#9E7338}.bfill b{color:var(--text);min-width:44px}.bhud{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.bhud span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--text);font-variant-numeric:tabular-nums}.bhud .on{border-color:var(--brand);color:var(--brand);font-weight:700}.bhud .op{border-color:var(--gain);color:var(--gain);font-weight:700}.bhud .cl{color:var(--muted)}
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.bk .k{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.bk .k span{display:block;font-size:12px;color:var(--muted)}.bk .k b{display:block;font-size:17px;color:var(--head);margin:2px 0}.bk .k small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}.bk .k:last-child{grid-column:1/-1}
 .bfl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px}.bpp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bsl{margin:0;display:flex;align-items:center;gap:8px}.bsl label{margin:0}
 .bh{display:grid;grid-template-columns:1fr 84px 18px 22px;gap:6px;align-items:center;margin:0 0 6px;font-size:13.5px}.bh label{display:flex;gap:8px;align-items:center;margin:0}.bh .u{font-size:12.5px;color:var(--muted)}.bh button{border:0;background:none;color:var(--down);font-size:18px;cursor:pointer;padding:0}
@@ -122,9 +122,9 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
 .tp{display:grid;grid-template-columns:1fr 78px 18px 22px;gap:6px;align-items:center;margin:0 0 6px}.tp span{font-size:12.5px;color:var(--muted)}.tp button{border:0;background:none;color:var(--down);font-size:18px;cursor:pointer;padding:0}
 .stt{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:10px;font-variant-numeric:tabular-nums}.stt th,.stt td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.stt th:first-child,.stt td:first-child{text-align:left}.stt th{color:var(--muted);font-weight:700}
 
-.stack>*{min-width:0}.hscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.mob-only{display:none}@media(max-width:760px){.hscroll svg{min-width:740px}.mob-only{display:block}}
+.stack>*{min-width:0}.chwrap svg{width:100%;height:auto;touch-action:manipulation}.chwrap svg+svg{margin-top:12px}.chwrap svg{width:100%;height:auto;touch-action:manipulation}.chwrap svg+svg{margin-top:12px}.chwrap svg{width:100%;height:auto;touch-action:manipulation}.chwrap svg+svg{margin-top:12px}.chwrap svg{width:100%;height:auto;touch-action:manipulation}.chwrap svg+svg{margin-top:12px}.chwrap svg{width:100%;height:auto;touch-action:manipulation}.chwrap svg+svg{margin-top:12px}.hscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.mob-only{display:none}@media(max-width:760px){.hscroll svg{min-width:740px}.mob-only{display:block}}
 
-.deck{position:relative;width:100%;background:#0E2A47;border-radius:12px;overflow:hidden;box-shadow:0 2px 14px rgba(14,42,71,.18);touch-action:pan-y}
+.deck{position:relative;width:100%;background:#0E2A47;border-radius:12px;overflow:hidden;box-shadow:0 2px 14px rgba(14,42,71,.18);touch-action:pan-y pinch-zoom}
 .deck .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 .deck .slide{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none;overflow:hidden;font-family:'Carlito',Calibri,Arial,sans-serif}
 .deck .slide.on{display:block}
@@ -607,8 +607,8 @@ label.file{display:block;font-size:14px;margin:0 0 8px}label.file small{display:
           <button type="button" class="ej" id="cPumpV">Ver la bomba</button>
           <button type="button" class="ej" id="cVidaB" aria-pressed="false">⏱ Vida del pozo</button>
         </div>
-        <div class="hscroll"><svg id="chD" viewBox="0 0 760 640" role="img" aria-label="Pozo, severidad de dog leg y carga lateral por varilla" style="cursor:pointer"></svg></div>
-        <p class="note mob-only">Deslice el gráfico hacia los costados para ver todas las pistas.</p>
+        <div class="chwrap"><svg id="chD" viewBox="0 0 760 640" role="img" aria-label="Pozo, severidad de dog leg y carga lateral por varilla" style="cursor:pointer"></svg><svg id="chD2" viewBox="338 0 422 640" role="img" aria-label="Severidad de dog leg y carga lateral por varilla del tramo" style="display:none"><use href="#chDall"/></svg></div>
+        <p class="note mob-only">En el celular el gráfico se muestra en dos partes; puede ampliarlo con dos dedos.</p>
         <div class="legend">
           <span><i style="background:var(--brand);height:3px"></i><span id="lgRef">Referencia (pozo real)</span></span>
           <span><i style="background:var(--now);height:3px"></i><span id="lgDes">Survey de diseño</span></span>
@@ -1280,7 +1280,10 @@ function draw(){
   s+=pathW(rm.rods,r=>xl(r.sl),C_('--now'),1.8,"4 3");
   s+=pathW(rg.rods.map((r,i)=>({...r,c:cap(g[i],F)})),r=>xl(r.c),C_('--gain'),2.4);
   s+=`<g id="hovD"></g>`;
-  $c("chD").innerHTML=s;
+  // en el celular el gráfico se parte en dos para que se lea sin deslizar: arriba pozo completo y esquema, abajo las otras pistas (misma figura con <use>)
+  const mob=matchMedia("(max-width:700px)").matches,d1=$c("chD"),d2=$c("chD2");
+  d1.setAttribute("viewBox",mob?"0 0 352 640":"0 0 760 640");if(d2){d2.style.display=mob?"block":"none";d2.setAttribute("viewBox","338 0 422 640")}
+  d1.innerHTML=`<g id="chDall">${s}</g>`;
   V={w0,w1,yW,yO,ox0,ox1,lx0,ax,W,B,T0,k0,k1,e0,e1,xs,dv,PXMM,Rti,stk,H,P,cx};rodsAt(0);
 }
 // sarta en el esquema desplazada "off" m (positivo = hacia abajo): cuerda tensa dentro del tubing, en el plano del dibujo
@@ -1446,6 +1449,7 @@ function init(){
   $c("vEco").onclick=()=>{const t=document.getElementById("t2");if(!t||!VD)return;t.value=isFinite(VD.lifeB)?Math.round(VD.lifeB):365;const t1=document.getElementById("t1");if(t1&&!(parseFloat(t1.value)>0))t1.value=VD.t1.v;t.dispatchEvent(new Event("input",{bubbles:true}));if(typeof setTab==="function")setTab("eco");else{const b=document.querySelector('[data-tab="eco"],#tabEco');if(b)b.click()}};
   $c("cPumpV").onclick=()=>{if(!R)return;S.wc=R.L;redraw();if(typeof BOMBA!=="undefined")BOMBA.open()};
   document.querySelectorAll("button[data-win]").forEach(b=>b.onclick=()=>{S.win=+b.dataset.win;document.querySelectorAll("button[data-win]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));redraw()});
+  {let mq=matchMedia("(max-width:700px)");const re=()=>{if(R)draw()};mq.addEventListener?mq.addEventListener("change",re):mq.addListener(re)}
   const el=$c("chD");el.addEventListener("pointermove",hov);el.addEventListener("pointerdown",hov);el.addEventListener("pointerleave",()=>{const h=$c("hovD");if(h)h.innerHTML=""});
 }
 return{init,setRun,res:()=>R,ROD,TUB,calc:()=>calc(),draw:redraw,stop:stopRun,_:{lens,parse,ilustrativo,every,grid,rods,rodsS,alloc,taut,cplOf,ROD,TUB,S}};
@@ -1612,7 +1616,7 @@ function draw(t){
   if(cv.width!==Math.round(Wc*dpr)||cv.height!==Math.round(Hc*dpr)){cv.width=Math.round(Wc*dpr);cv.height=Math.round(Hc*dpr);cv.style.height=Hc+"px"}
   const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);const Gm=B.g=geom(cv,cm),{W,H,kx,ky,cx,cas,tb,pt,bore,Lpl,zBt,zBb,top,yz,rBall,cageH,seatH}=Gm;
   const c=cm.cy[Math.min(cm.cy.length-1,Math.floor(t*cm.cy.length))],up=c.th<=Math.PI;
-  const card=C_('--card'),txt=C_('--text'),mut=C_('--muted'),liq="#C9A063",liqD="#A97F43",gasC="#E9EDF1",voidC="#8E98A3",NEW="#3E8FD6",NEWD="#1F5F99";
+  const card=C_('--card'),txt=C_('--text'),mut=C_('--muted'),liq="#C9A063",liqD="#A97F43",gasC="#E9EDF1",voidC="#8E98A3",OIL1="#C9A063",OIL2="#9E7338";
   ctx.clearRect(0,0,W,H);ctx.fillStyle=card;ctx.fillRect(0,0,W,H);
   const X=mm=>mm*kx/2,rCi=X(cas[1]),rCo=X(cas[2]),rTi=X(tb[1]),rTo=X(tb[2]),rSN=X(SN[$b("cTub").value]*25.4),rB=X(bore);
   const yTop=15,yBot=H-15,ySN=yz(0);
@@ -1656,11 +1660,17 @@ function draw(t){
   // cámara: líquido abajo; arriba vacío (golpe de fluido) o gas
   const ySVc=yz(zBt)-seatH,svTop=ySVc-cageH,yTVseatPx=svTop-(cm.M.sp+Math.max(-cm.M.sp+.005,c.p))*ky-seatH,yPlB=yTVseatPx-cageH,yPlT=yPlB-Lpl*ky;
   const chT=yTVseatPx+seatH,chB=ySVc,frL=c.V>0?Math.min(1,c.VL/c.V):1;
+  // franjas por carrera: cada volumen tiene una "etiqueta" = cuánto fluido había entrado a la bomba cuando entró él
+  const Vs=cm.qIn>1e-9?cm.qIn:cm.M.A*Math.max(.1,cm.Sp),Cin=(B.nc||0)*cm.qIn+c.cin,shade=Lb=>((Math.floor(Lb/Vs)%2)+2)%2?OIL2:OIL1;
+  {const dR=CEN.ROD[CEN._.S.taper[CEN._.S.taper.length-1].d][2]*.0254,Ar=Math.PI/4*dR*dR,Ab=Math.max(1e-5,cm.M.A-Ar),At=Math.max(1e-5,Math.PI/4*(tb[1]/1000)**2-Ar);
+    const Ltop=Cin-c.VL,wB=Math.max(0,(yPlT-yBb)/ky);
+    // tramos contiguos del mismo tono, pintados de una vez (sin rayas)
+    let cur=null,yS=yPlT,rS=0;const fl=(y)=>{if(cur){ctx.fillStyle=cur;ctx.fillRect(cx-rS,y,rS*2,yS-y)}};
+    for(let y=yPlT;y>=yTop-1;y-=1){const w=(yPlT-y)/ky,vol=w<=wB?Ab*w:Ab*wB+At*(w-wB),r=y>yBb?rB:rTi,col=shade(Ltop-vol);if(col!==cur||r!==rS){fl(y);cur=col;rS=r;yS=y}}fl(yTop-1)}
   if(chB>chT){const hL=(chB-chT)*frL;ctx.fillStyle=card;ctx.fillRect(cx-rB,chT,rB*2,chB-chT);
     ctx.fillStyle=cm.M.mode==="gas"?gasC:voidC;ctx.fillRect(cx-rB,chT,rB*2,chB-chT-hL);
-    ctx.fillStyle=liq;ctx.fillRect(cx-rB,chB-hL,rB*2,hL);
-    // fluido que entró del pozo en esta carrera: entra por la fija y queda abajo; en la descendente sale por la viajera
-    {const vf=Math.max(0,Math.min(c.VL,c.cin-c.cout)),hF=Math.min(hL,(chB-chT)*(c.V>0?vf/c.V:0));if(hF>.5){ctx.fillStyle=NEW;ctx.fillRect(cx-rB,chB-hF,rB*2,hF);ctx.strokeStyle=NEWD;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx-rB,chB-hF);ctx.lineTo(cx+rB,chB-hF);ctx.stroke()}}
+    // el fluido de cada carrera se pinta con su propio tono: entra por la fija, pasa por la viajera y sube por el tubing sin desaparecer
+    {let cur=null,ys=chB-hL;for(let y=chB-hL;y<chB;y+=1){const col=shade(Cin-c.V*(chB-y)/(chB-chT));if(col!==cur){if(cur){ctx.fillStyle=cur;ctx.fillRect(cx-rB,ys,rB*2,y-ys)}cur=col;ys=y}}if(cur){ctx.fillStyle=cur;ctx.fillRect(cx-rB,ys,rB*2,chB-ys)}}
     if(hL<chB-chT-1){ctx.strokeStyle=liqD;ctx.lineWidth=1.5;ctx.beginPath();for(let x=-rB;x<=rB;x+=2)ctx.lineTo(cx+x,chB-hL+Math.sin(x/4+t*40)*1.2);ctx.stroke()}
     if(cm.M.mode==="pound"&&hL<chB-chT-8){ctx.fillStyle="#fff";ctx.font="600 10.5px Carlito, Lato, sans-serif";ctx.textAlign="center";ctx.fillText("vacío",cx,(chT+chB-hL)/2+3);ctx.textAlign="left"}}
   // válvula fija
@@ -1704,7 +1714,7 @@ function particles(t,c,g){
     else if(p.a==="col"){p.y-=Math.max(0,vp)*g.ky*dt*0.6;p.life=(p.life||0)+dt;if(p.life>2.5||p.y<g.yTop)p.dead=1}});
   B.parts=B.parts.filter(p=>!p.dead).slice(-260);
   ctx.save();ctx.beginPath();ctx.rect(0,g.yTop,9999,g.yBot-g.yTop);ctx.clip();
-  B.parts.forEach(p=>{if(p.gas){ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,7);ctx.stroke()}else{ctx.fillStyle=p.a==="ch"||p.a==="in"?"rgba(31,95,153,.95)":p.a==="col"?"rgba(92,58,16,.6)":"rgba(107,69,24,.75)";ctx.beginPath();ctx.arc(p.x,p.y,p.a==="ch"||p.a==="in"?2:1.5,0,7);ctx.fill()}});
+  B.parts.forEach(p=>{if(p.gas){ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,7);ctx.stroke()}else{ctx.fillStyle=p.a==="col"?"rgba(92,58,16,.6)":"rgba(70,44,12,.8)";ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,7);ctx.fill()}});
   B.bub.forEach(b=>{ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.stroke()});
   if(M.mode==="gas"&&g.frL<.999){const hG=(g.chB-g.chT)*(1-g.frL);for(let k=0;k<Math.min(14,hG/4);k++){const yy=g.chT+((k*37.3+t*400)%Math.max(1,hG));ctx.strokeStyle="rgba(255,255,255,.8)";ctx.beginPath();ctx.arc(g.cx+((k*13.7)%(g.rB*1.4))-g.rB*.7,yy,1.8,0,7);ctx.stroke()}}
   ctx.restore();
@@ -1743,12 +1753,12 @@ function hud(c){
   const up=c.th<=Math.PI,M=B.cm.M,Pk=v=>es(v/KGCM2,1)+" kg/cm²";
   const sw=M.A*B.cm.Sp,fill=sw>0?Math.min(1,c.cin/sw):0,vac=c.V>0&&c.VG/c.V>.01;
   // qué está pasando ahora, en palabras, y cuánto se llenó el barril en esta carrera
-  const fase=up?(c.sv?["Abre la válvula fija","el pistón sube, la presión en el barril baja y el fluido del pozo entra por el niple y lo llena (azul)."]:["Válvulas cerradas","la sarta se estira y toma la carga del fluido; la fija abre apenas baja la presión en el barril."])
-    :(c.tv?["Abre la válvula viajera","el pistón baja a través del fluido del barril, que pasa arriba del pistón y queda en el tubing para subir en la próxima carrera."]
+  const fase=up?(c.sv?["Abre la válvula fija","el pistón sube, la presión en el barril baja y el fluido del pozo entra por el niple y llena el barril."]:["Válvulas cerradas","la sarta se estira y toma la carga del fluido; la fija abre apenas baja la presión en el barril."])
+    :(c.tv?["Abre la válvula viajera","el pistón baja a través del fluido del barril, que pasa arriba del pistón; en la próxima carrera el pistón lo empuja tubing arriba."]
     :vac&&M.mode!=="gas"?["Barril incompleto","el pistón baja sobre el vacío con la viajera cerrada hasta golpear el líquido (golpe de fluido)."]
     :vac?["Se comprime el gas","la viajera abre recién cuando el gas llega a la presión del tubing."]:["Válvulas cerradas","el pistón comprime el líquido del barril hasta que abre la viajera."]);
   $b("bHud").innerHTML=`<span class="${up?"on":""}">${up?"▲ Ascendente":"▼ Descendente"}</span><span class="${c.tv?"op":"cl"}">Viajera ${c.tv?"abierta":"cerrada"}</span><span class="${c.sv?"op":"cl"}">Fija ${c.sv?"abierta":"cerrada"}</span><span>Presión en la cámara ${Pk(c.P)}</span>
-    <div class="bfase"><b>${fase[0]}:</b> ${fase[1]}</div>
+    <div class="bfase"><b>${fase[0]}:</b> ${fase[1]} <span class="bnote">Cada franja de color es el fluido de una carrera: se ve entrar al barril, pasar el pistón y subir por el tubing.</span></div>
     <div class="bfill"><em>Llenado del barril en esta carrera</em><div class="bbar"><div style="width:${(fill*100).toFixed(1)}%"></div></div><b>${es(fill*100)} %</b></div>`;
 }
 // reloj único: el esquema de la sarta y la bomba usan la misma fase
@@ -1766,6 +1776,7 @@ function tick(ts,m,atPump){
 }
 function frame(ts){
   if(!B.cm)return;const per=60/B.cm.M.spm/B.slow;if(!B.t0)B.t0=ts;const dtf=B.last?(ts-B.last)/1000:.016;B.last=ts;B.dtf=dtf;
+  if(B.run&&B.clk)B.nc=Math.floor((ts-B.clk)/1000/per);
   const t=B.run?phase(ts):B.tStill||0,cy=B.cm.cy,n=cy.length,i=Math.min(n-1,Math.floor(t*n)),c=cy[i],cp=cy[(i-1+n)%n];
   B.vp=(c.p-cp.p)/(per/n);
   // bolas: se levantan con el caudal y asientan rápido al cerrar
