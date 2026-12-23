@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Contable · Norte Geolog</title>
+<style>:root{--bg:#0E2A47;--card:#16385C;--fg:#fff;--mut:#C9D9EA;--acc:#74ACDF}body{margin:0;background:var(--bg);color:var(--fg);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:48px max(16px,env(safe-area-inset-left,0px))}h1{margin:0 0 6px;font-size:30px}h2{margin:36px 0 0;font-size:20px}p{color:var(--mut)}
+a{color:var(--acc)}.crumb{font-size:14px;margin-bottom:18px}.crumb a{color:var(--mut);text-decoration:none}.crumb a:hover{text-decoration:underline}
+.c{display:block;margin-top:16px;padding:18px 20px;border-radius:14px;background:var(--card);color:var(--fg);text-decoration:none}a.c:hover{outline:2px solid var(--acc)}.c b{font-size:19px}.c span{display:block;color:var(--mut);margin-top:4px}
+.c.main{outline:2px solid var(--acc)}.c.off{opacity:.6}.tag{display:inline-block!important;margin-top:10px!important;padding:2px 10px;border-radius:999px;background:#0E2A47;font-size:13px;color:var(--acc)!important}
+.e{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}footer{margin-top:40px;font-size:13px;color:var(--mut)}</style></head>
+<body><div class="w"><div class="crumb"><a href="../">Gestión interna</a> › Contable</div><div class="e">Norte Geolog · uso interno</div>
+<h1>Contable</h1><p>Cargá tus gastos durante el mes y enviá tu rendición el último día.</p>
+<div class="c main off" id="rendiciones"><b>Rendiciones de gastos</b><span>Sacale foto al comprobante y escribí una línea. El sistema lo lee y arma tu rendición.</span><span class="tag">Próximamente</span></div>
+<a class="c" href="https://docs.google.com/forms/d/e/1FAIpQLSf-vng8sfrlHiN2lKLma6-FpPXpeH7q5xprFOmgyatMepQmRQ/viewform" target="_blank" rel="noopener"><b>Carga de comprobantes · compras</b><span>Formulario actual. Sigue en uso hasta que esté el sistema de rendiciones.</span></a>
+<a class="c" href="https://forms.gle/rGaTMWpps8s9mS6Y9" target="_blank" rel="noopener"><b>Carga de comprobantes · ventas</b><span>Formulario de facturas emitidas.</span></a>
+<h2>Constancias</h2>
+<a class="c" href="https://drive.google.com/open?id=0B-twjQpnG1saZFhabm4teUt5Umc" target="_blank" rel="noopener"><b>Constancia de CUIT</b><span>30-71539020-1</span></a>
+<a class="c" href="https://drive.google.com/open?id=1V1DH5zIx0GCKLWQrVM2WgqNRWURx5kvN" target="_blank" rel="noopener"><b>Constancia CM05</b><span>Convenio Multilateral.</span></a>
+<script>
+// Cuando el sistema de rendiciones esté publicado, poner acá su dirección y la tarjeta se activa sola.
+const RENDICIONES_URL = '';
+if (RENDICIONES_URL) { const t = document.getElementById('rendiciones'), a = document.createElement('a');
+  a.className = 'c main'; a.href = RENDICIONES_URL; a.innerHTML = t.innerHTML.replace(/<span class="tag">.*?<\/span>/, ''); t.replaceWith(a); }
+</script>
+<footer>Para entrar a cada herramienta se pide la cuenta @nortegeolog.com.</footer>
+</div></body></html>
